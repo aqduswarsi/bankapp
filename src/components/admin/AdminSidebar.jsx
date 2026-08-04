@@ -1,0 +1,280 @@
+import { useState } from "react";
+import {
+  LogOut, ChevronLeft, ChevronDown, LayoutDashboard, Users, UserPlus,
+  Wallet, Eye, Banknote, UserCog, UserCheck, RefreshCw, Calendar,
+  FileText, List, ArrowRightLeft
+} from "lucide-react";
+import logoImg from "../../assets/logo.png";
+
+const adminNav = [
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+];
+
+const consumerChildren = [
+  { id: "add-consumer", label: "Add Consumer", icon: UserPlus },
+  { id: "consumers", label: "All Consumers", icon: Users },
+];
+
+const accountChildren = [
+  { id: "savings-account", label: "Savings Account", icon: Banknote },
+  { id: "view-accounts", label: "View Accounts", icon: Eye },
+];
+
+// ✅ RENEWAL MANAGEMENT
+const renewalChildren = [
+  { id: "renewal-savings", label: "Renewal Savings", icon: RefreshCw },
+  { id: "renewal-saving-list", label: "Renewal Saving List", icon: List },
+];
+
+// ✅ TRANSACTIONS (Dono links ek saath)
+const transactionChildren = [
+  { id: "transactions", label: "Transactions", icon: ArrowRightLeft },
+  { id: "upi-transactions", label: "UPI Transactions", icon: ArrowRightLeft },
+];
+
+const userChildren = [
+  { id: "agents", label: "Agent Management", icon: UserCog },
+];
+
+export default function AdminSidebar({ 
+  active, 
+  setActive, 
+  admin, 
+  onLogout, 
+  collapsed, 
+  setCollapsed, 
+  mobileOpen, 
+  setMobileOpen 
+}) {
+  const [consumerOpen, setConsumerOpen] = useState(true);
+  const [accountOpen, setAccountOpen] = useState(true);
+  const [renewalOpen, setRenewalOpen] = useState(true);
+  const [transactionOpen, setTransactionOpen] = useState(true); // ✅ NAYA
+  const [userOpen, setUserOpen] = useState(true);
+
+  const isConsumerActive = consumerChildren.some((c) => c.id === active);
+  const isAccountActive = accountChildren.some((c) => c.id === active);
+  const isRenewalActive = renewalChildren.some((c) => c.id === active);
+  const isTransactionActive = transactionChildren.some((c) => c.id === active); // ✅ NAYA
+  const isUserActive = userChildren.some((c) => c.id === active);
+
+  const content = (
+    <aside className={`flex flex-col h-full transition-all duration-300
+      bg-gradient-to-b from-[#060e1c] via-[#08122a] to-[#050d1a] border-r border-blue-500/10
+      ${collapsed ? "w-[72px]" : "w-[260px]"}`}>
+
+      {/* Logo */}
+      <div className="flex items-center gap-3 px-4 py-5 border-b border-blue-500/10 min-h-[72px] relative group">
+        {collapsed ? (
+          <img src={logoImg} alt="GLB Pay" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
+        ) : (
+          <div className="flex items-center gap-2.5">
+            <img src={logoImg} alt="GLB Pay" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
+            <div className="overflow-hidden">
+              <p className="font-display font-extrabold text-white text-[18px] leading-none whitespace-nowrap">
+                GLB <span className="gradient-text">Pay</span>
+              </p>
+              <p className="text-[8px] font-bold tracking-[2px] text-slate-600 mt-0.5">ADMIN PANEL</p>
+            </div>
+          </div>
+        )}
+        <button onClick={() => setCollapsed(!collapsed)}
+          className="hidden md:flex absolute -right-px top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#122040] border border-blue-500/20 items-center justify-center text-slate-500 hover:bg-blue-500 hover:text-white transition-all opacity-0 group-hover:opacity-100">
+          <ChevronLeft size={12} className={`transition-transform duration-300 ${collapsed ? "rotate-180" : ""}`} />
+        </button>
+      </div>
+
+      {/* Admin Profile */}
+      {!collapsed && (
+        <div className="mx-3 mt-3 px-3 py-3 rounded-xl bg-blue-500/6 border border-blue-500/12 flex items-center gap-2.5 relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-px bg-gradient-brand" />
+          <div className="w-10 h-10 rounded-full bg-gradient-brand flex items-center justify-center font-bold text-sm text-white flex-shrink-0">
+            {admin?.username?.[0]?.toUpperCase()}
+          </div>
+          <div className="flex-1 overflow-hidden">
+            <p className="text-sm font-semibold text-white capitalize truncate">{admin?.username}</p>
+            <p className="text-[10px] text-slate-500 truncate">Super Admin</p>
+          </div>
+          <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_6px_#00e5a0] flex-shrink-0"
+            style={{ animation: "pulse-dot 2s ease-in-out infinite" }} />
+        </div>
+      )}
+
+      <nav className="flex-1 px-2.5 pt-4 flex flex-col gap-0.5 overflow-y-auto">
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2">MAIN</p>}
+
+        {/* Dashboard */}
+        {adminNav.map(({ id, label, icon: Icon }) => (
+          <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+            title={collapsed ? label : ""}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all w-full text-left whitespace-nowrap overflow-hidden
+              ${active === id ? "bg-blue-500/14 text-blue-300 border border-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+            <span className="flex-shrink-0 w-5 flex items-center"><Icon size={18} /></span>
+            {!collapsed && <span className="flex-1">{label}</span>}
+            {active === id && !collapsed && (
+              <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_6px_#2979ff] flex-shrink-0" />
+            )}
+          </button>
+        ))}
+
+        {/* ── CONSUMER MANAGEMENT ── */}
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2 mt-4">CONSUMER MANAGEMENT</p>}
+
+        <button onClick={() => setConsumerOpen(!consumerOpen)}
+          title={collapsed ? "Consumer" : ""}
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all w-full text-left whitespace-nowrap overflow-hidden
+            ${isConsumerActive ? "bg-blue-500/14 text-blue-300 border border-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+          <span className="flex-shrink-0 w-5 flex items-center"><Users size={18} /></span>
+          {!collapsed && <span className="flex-1">Consumer</span>}
+          {!collapsed && (
+            <ChevronDown size={14} className={`transition-transform duration-200 ${consumerOpen ? "rotate-180" : ""}`} />
+          )}
+        </button>
+
+        {!collapsed && consumerOpen && (
+          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-blue-500/10">
+            {consumerChildren.map(({ id, label, icon: Icon }) => (
+              <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
+                  ${active === id ? "bg-blue-500/14 text-blue-300" : "text-slate-500 hover:bg-blue-500/8 hover:text-white"}`}>
+                <Icon size={15} className="flex-shrink-0" />
+                <span className="flex-1">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ── ACCOUNT MANAGEMENT ── */}
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2 mt-4">ACCOUNT MANAGEMENT</p>}
+
+        <button onClick={() => setAccountOpen(!accountOpen)}
+          title={collapsed ? "Accounts" : ""}
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all w-full text-left whitespace-nowrap overflow-hidden
+            ${isAccountActive ? "bg-blue-500/14 text-blue-300 border border-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+          <span className="flex-shrink-0 w-5 flex items-center"><Wallet size={18} /></span>
+          {!collapsed && <span className="flex-1">Accounts</span>}
+          {!collapsed && (
+            <ChevronDown size={14} className={`transition-transform duration-200 ${accountOpen ? "rotate-180" : ""}`} />
+          )}
+        </button>
+
+        {!collapsed && accountOpen && (
+          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-blue-500/10">
+            {accountChildren.map(({ id, label, icon: Icon }) => (
+              <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
+                  ${active === id ? "bg-blue-500/14 text-blue-300" : "text-slate-500 hover:bg-blue-500/8 hover:text-white"}`}>
+                <Icon size={15} className="flex-shrink-0" />
+                <span className="flex-1">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ── RENUWAL DEPOSIT ── */}
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2 mt-4">RENUWAL DEPOSIT</p>}
+
+        <button onClick={() => setRenewalOpen(!renewalOpen)}
+          title={collapsed ? "Renewal" : ""}
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all w-full text-left whitespace-nowrap overflow-hidden
+            ${isRenewalActive ? "bg-blue-500/14 text-blue-300 border border-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+          <span className="flex-shrink-0 w-5 flex items-center"><RefreshCw size={18} /></span>
+          {!collapsed && <span className="flex-1">Renewal</span>}
+          {!collapsed && (
+            <ChevronDown size={14} className={`transition-transform duration-200 ${renewalOpen ? "rotate-180" : ""}`} />
+          )}
+        </button>
+
+        {!collapsed && renewalOpen && (
+          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-blue-500/10">
+            {renewalChildren.map(({ id, label, icon: Icon }) => (
+              <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
+                  ${active === id ? "bg-blue-500/14 text-blue-300" : "text-slate-500 hover:bg-blue-500/8 hover:text-white"}`}>
+                <Icon size={15} className="flex-shrink-0" />
+                <span className="flex-1">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ── TRANSACTIONS ── ✅ DONO EK SAATH */}
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2 mt-4">TRANSACTIONS</p>}
+
+        <button onClick={() => setTransactionOpen(!transactionOpen)}
+          title={collapsed ? "Transactions" : ""}
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all w-full text-left whitespace-nowrap overflow-hidden
+            ${isTransactionActive ? "bg-blue-500/14 text-blue-300 border border-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+          <span className="flex-shrink-0 w-5 flex items-center"><ArrowRightLeft size={18} /></span>
+          {!collapsed && <span className="flex-1">Transactions</span>}
+          {!collapsed && (
+            <ChevronDown size={14} className={`transition-transform duration-200 ${transactionOpen ? "rotate-180" : ""}`} />
+          )}
+        </button>
+
+        {!collapsed && transactionOpen && (
+          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-blue-500/10">
+            {transactionChildren.map(({ id, label, icon: Icon }) => (
+              <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
+                  ${active === id ? "bg-blue-500/14 text-blue-300" : "text-slate-500 hover:bg-blue-500/8 hover:text-white"}`}>
+                <Icon size={15} className="flex-shrink-0" />
+                <span className="flex-1">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* ── USER MANAGEMENT ── */}
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2 mt-4">USER MANAGEMENT</p>}
+
+        <button onClick={() => setUserOpen(!userOpen)}
+          title={collapsed ? "Users" : ""}
+          className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium transition-all w-full text-left whitespace-nowrap overflow-hidden
+            ${isUserActive ? "bg-blue-500/14 text-blue-300 border border-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+          <span className="flex-shrink-0 w-5 flex items-center"><UserCheck size={18} /></span>
+          {!collapsed && <span className="flex-1">Users</span>}
+          {!collapsed && (
+            <ChevronDown size={14} className={`transition-transform duration-200 ${userOpen ? "rotate-180" : ""}`} />
+          )}
+        </button>
+
+        {!collapsed && userOpen && (
+          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-blue-500/10">
+            {userChildren.map(({ id, label, icon: Icon }) => (
+              <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
+                  ${active === id ? "bg-blue-500/14 text-blue-300" : "text-slate-500 hover:bg-blue-500/8 hover:text-white"}`}>
+                <Icon size={15} className="flex-shrink-0" />
+                <span className="flex-1">{label}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      {/* Logout */}
+      <div className="px-2.5 py-3 border-t border-blue-500/10">
+        <button onClick={onLogout} title={collapsed ? "Logout" : ""}
+          className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13.5px] font-medium text-red-400/70 hover:bg-red-500/8 hover:text-red-400 transition-all w-full">
+          <LogOut size={18} className="flex-shrink-0" />
+          {!collapsed && "Logout"}
+        </button>
+      </div>
+    </aside>
+  );
+
+  return (
+    <>
+      <div className={`hidden md:flex fixed left-0 top-0 h-screen z-50 transition-all duration-300 ${collapsed ? "w-[72px]" : "w-[260px]"}`}>
+        {content}
+      </div>
+      {mobileOpen && (
+        <div className="md:hidden fixed inset-0 z-50 flex">
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
+          <div className="relative flex h-full w-[260px]">{content}</div>
+        </div>
+      )}
+    </>
+  );
+}

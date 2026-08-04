@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #04080f;
+    color: #eaf0ff;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: #04080f; }
+  ::-webkit-scrollbar-thumb { background: #1976d2; border-radius: 4px; }
+}
+
+@layer components {
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, #1565c0, #2979ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Card */
+  .glass-card {
+    background: rgba(14, 28, 50, 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(33, 150, 243, 0.10);
+    border-radius: 18px;
+  }
+
+  /* Input */
+  .bank-input {
+    @apply w-full bg-white/5 border border-blue-500/20 rounded-xl px-4 py-3 text-sm text-white
+           placeholder-slate-500 outline-none transition-all duration-200
+           focus:border-blue-400 focus:bg-blue-500/5 focus:ring-2 focus:ring-blue-500/10;
+  }
+
+  /* Select */
+  .bank-select {
+    @apply bank-input cursor-pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%234a6a9a' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    appearance: none;
+  }
+
+  /* Spinner */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.2);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  /* MPIN box */
+  .mpin-box {
+    @apply w-12 h-14 bg-white/5 border-2 border-white/10 rounded-xl text-center text-2xl font-bold
+           text-white outline-none transition-all duration-200
+           focus:border-blue-400 focus:bg-blue-500/5 focus:ring-2 focus:ring-blue-500/15;
+  }
+
+  /* Toggle */
+  .toggle-track {
+    @apply relative w-11 h-6 rounded-full transition-all duration-300 cursor-pointer flex-shrink-0;
+  }
+  .toggle-knob {
+    @apply absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow-md transition-transform duration-300;
+  }
+
+  /* Checkbox */
+  .checkbox-box {
+    @apply w-[18px] h-[18px] rounded border-2 border-white/20 flex items-center justify-center
+           transition-all duration-200 flex-shrink-0 mt-0.5 cursor-pointer;
+  }
+  .checkbox-box.checked {
+    @apply bg-blue-500 border-blue-500;
+  }
+}
+
+@layer utilities {
+  .animate-float { animation: float 3.5s ease-in-out infinite; }
+  .animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+  .animate-glow { animation: glowPulse 2.5s ease-in-out infinite; }
+  .animate-glow-red { animation: glowPulseRed 2.5s ease-in-out infinite; }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glowPulse {
+    0%,100% { box-shadow: 0 0 20px rgba(41,121,255,0.25); }
+    50% { box-shadow: 0 0 45px rgba(41,121,255,0.55); }
+  }
+  @keyframes glowPulseRed {
+    0%,100% { box-shadow: 0 0 20px rgba(185,28,28,0.25); }
+    50% { box-shadow: 0 0 45px rgba(185,28,28,0.5); }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+}
