@@ -16,14 +16,14 @@ const consumerChildren = [
 ];
 
 const accountChildren = [
-  { id: "savings-account", label: "Savings Account", icon: Banknote },
+  { id: "savings-account", label: "Open Account", icon: Banknote },
   { id: "view-accounts", label: "View Accounts", icon: Eye },
 ];
 
 // ✅ RENEWAL MANAGEMENT
 const renewalChildren = [
-  { id: "renewal-savings", label: "Renewal Savings", icon: RefreshCw },
-  { id: "renewal-saving-list", label: "Renewal Saving List", icon: List },
+  { id: "renewal-savings", label: "Renewal Account", icon: RefreshCw },
+  { id: "renewal-saving-list", label: "Renewal Account List", icon: List },
 ];
 
 // ✅ TRANSACTIONS (Dono links ek saath)
