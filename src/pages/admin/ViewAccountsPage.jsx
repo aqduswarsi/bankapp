@@ -4,6 +4,7 @@ import {
   MapPin, Building2, Calendar, Users, UserCheck, CheckCircle,
   Briefcase, Percent, Trash2, AlertCircle, X
 } from "lucide-react";
+import AccountStatementModal from "../../components/admin/AccountStatementModal";
 
 export default function ViewAccountsPage() {
   const [search, setSearch] = useState("");
@@ -17,6 +18,10 @@ export default function ViewAccountsPage() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [accountToDelete, setAccountToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+
+  // ✅ Statement Modal States
+  const [showStatementModal, setShowStatementModal] = useState(false);
+  const [selectedAccountForStatement, setSelectedAccountForStatement] = useState(null);
 
   useEffect(() => {
     fetchAccounts();
@@ -148,7 +153,7 @@ export default function ViewAccountsPage() {
           ) : error ? (
             <div className="py-12 text-center text-red-400 text-sm">{error}</div>
           ) : (
-            <table className="w-full text-sm min-w-[900px]">
+            <table className="w-full text-sm min-w-[950px]">
               <thead>
                 <tr className="border-b border-blue-500/8">
                   <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">#</th>
@@ -179,9 +184,10 @@ export default function ViewAccountsPage() {
                       <div className="flex items-center gap-1">
                         <button 
                           onClick={() => openDetailModal(a)}
-                          className="text-blue-400 hover:text-blue-300 text-xs font-semibold flex items-center gap-1"
+                          className="p-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 transition-all"
+                          title="View Details"
                         >
-                          <Eye size={14} /> View
+                          <Eye size={14} />
                         </button>
                         <button 
                           onClick={() => handleDeleteClick(a)}
@@ -189,6 +195,21 @@ export default function ViewAccountsPage() {
                           title="Delete Account"
                         >
                           <Trash2 size={14} />
+                        </button>
+                        {/* ✅ STATEMENT BUTTON - Ab Modal Khulega */}
+                        <button 
+                          onClick={() => {
+                            setSelectedAccountForStatement({
+                              accountNumber: a.saving_number,
+                              holderName: a.account_holder,
+                              branch: a.branch
+                            });
+                            setShowStatementModal(true);
+                          }}
+                          className="p-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 transition-all"
+                          title="Download Statement"
+                        >
+                          <FileText size={14} />
                         </button>
                       </div>
                     </td>
@@ -205,6 +226,17 @@ export default function ViewAccountsPage() {
           )}
         </div>
       </div>
+
+      {/* ── STATEMENT MODAL ── */}
+      {showStatementModal && selectedAccountForStatement && (
+        <AccountStatementModal
+          account={selectedAccountForStatement}
+          onClose={() => {
+            setShowStatementModal(false);
+            setSelectedAccountForStatement(null);
+          }}
+        />
+      )}
 
       {/* ── DELETE CONFIRM MODAL ── */}
       {showDeleteModal && accountToDelete && (

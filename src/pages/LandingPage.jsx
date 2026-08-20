@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   Shield, Zap, Globe, Smartphone, CreditCard, TrendingUp,
   ChevronRight, Star, ArrowRight, Phone, Mail, MapPin,
-  CheckCircle, Lock, BarChart2, Menu, X, ChevronDown
+  CheckCircle, Lock, BarChart2, Menu, X, ChevronDown,
+  UserCog, ShieldCheck
 } from 'lucide-react';
 import Logo from '../components/Logo';
 
@@ -98,10 +99,23 @@ function AccountBlockedModal({ onClose }) {
   );
 }
 
-export default function LandingPage({ onLogin, onOpenAccount, onOpenAccountBlocked, onDismissBlocked }) {
+export default function LandingPage({ onAdminLogin, onAgentLogin, onConsumerLogin, onOpenAccount, onOpenAccountBlocked, onDismissBlocked }) {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const [showBlockedModal, setShowBlockedModal] = useState(false);
+  const [loginDropdown, setLoginDropdown] = useState(false);
+  const loginDropdownRef = useRef(null);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (loginDropdownRef.current && !loginDropdownRef.current.contains(e.target)) {
+        setLoginDropdown(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleOpenAccount = () => {
     setShowBlockedModal(true);
@@ -131,7 +145,61 @@ export default function LandingPage({ onLogin, onOpenAccount, onOpenAccountBlock
             ))}
           </div>
           <div className="hidden md:flex items-center gap-3 flex-shrink-0">
-            <button onClick={onLogin} className="px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-all">Login</button>
+            {/* Login Dropdown */}
+            <div className="relative" ref={loginDropdownRef}>
+              <button
+                onClick={() => setLoginDropdown(!loginDropdown)}
+                className="flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+              >
+                Login
+                <ChevronDown size={14} className={`transition-transform duration-200 ${loginDropdown ? 'rotate-180' : ''}`} />
+              </button>
+              {loginDropdown && (
+                <div className="absolute right-0 top-full mt-2 w-56 bg-[#0a1222] border border-blue-500/20 rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.8)] overflow-hidden z-50 animate-fade-in">
+                  <div className="p-1.5 flex flex-col gap-0.5">
+                    <button
+                      onClick={() => { setLoginDropdown(false); if (onConsumerLogin) onConsumerLogin(); }}
+                      className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-[#E63946]/10 transition-all text-left group"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-[#E63946]/10 border border-[#E63946]/20 flex items-center justify-center flex-shrink-0 group-hover:bg-[#E63946]/20 transition-all">
+                        <UserCog size={15} className="text-[#E63946]" />
+                      </div>
+                      <div>
+                        <p className="text-white text-sm font-bold">Consumer Login</p>
+                        <p className="text-slate-500 text-[11px] font-normal">Consumer Banking</p>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => { setLoginDropdown(false); if (onAgentLogin) onAgentLogin(); }}
+                      className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-emerald-500/10 transition-all text-left group"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-emerald-500/20 transition-all">
+                        <UserCog size={15} className="text-emerald-400" />
+                      </div>
+                      <div>
+                        <p className="text-white text-sm font-bold">Agent Login</p>
+                        <p className="text-slate-500 text-[11px] font-normal">Agent Portal</p>
+                      </div>
+                    </button>
+                    <button
+                      onClick={() => { setLoginDropdown(false); if (onAdminLogin) onAdminLogin(); }}
+                      className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-300 hover:text-white hover:bg-blue-500/10 transition-all text-left group"
+                    >
+                      <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-500/20 transition-all">
+                        <ShieldCheck size={15} className="text-blue-400" />
+                      </div>
+                      <div>
+                        <p className="text-white text-sm font-bold">Admin Login</p>
+                        <p className="text-slate-500 text-[11px] font-normal">Super Admin Portal</p>
+                      </div>
+                    </button>
+                  </div>
+                  <div className="px-4 py-2.5 border-t border-white/5 text-[10px] text-slate-600 flex items-center gap-1.5">
+                    <Lock size={9} /> 256-bit SSL Secured
+                  </div>
+                </div>
+              )}
+            </div>
             <button onClick={handleOpenAccount} className="px-4 py-2 text-sm font-semibold bg-gradient-brand text-white rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-lg transition-all">Open Account</button>
           </div>
           <button className="md:hidden text-white ml-auto" onClick={() => setMobileMenu(!mobileMenu)}>
@@ -143,7 +211,27 @@ export default function LandingPage({ onLogin, onOpenAccount, onOpenAccountBlock
             {['Features','Accounts','About','Contact'].map(l => (
               <a key={l} href={`#${l.toLowerCase()}`} className="text-slate-300 py-2 border-b border-white/5" onClick={() => setMobileMenu(false)}>{l}</a>
             ))}
-            <button onClick={onLogin} className="mt-1 w-full py-3 border border-blue-500/25 text-blue-300 font-semibold rounded-xl">Login to Net Banking</button>
+            <div className="mt-1 flex flex-col gap-2">
+              <p className="text-xs text-slate-500 font-semibold tracking-wider uppercase px-1">Login As</p>
+              <button
+                onClick={() => { setMobileMenu(false); if (onConsumerLogin) onConsumerLogin(); }}
+                className="w-full py-3 flex items-center justify-center gap-2 border border-[#E63946]/30 text-[#E63946] font-semibold rounded-xl hover:bg-[#E63946]/10 transition-all"
+              >
+                <UserCog size={16} /> Consumer Login
+              </button>
+              <button
+                onClick={() => { setMobileMenu(false); if (onAgentLogin) onAgentLogin(); }}
+                className="w-full py-3 flex items-center justify-center gap-2 border border-emerald-500/25 text-emerald-300 font-semibold rounded-xl hover:bg-emerald-500/10 transition-all"
+              >
+                <UserCog size={16} /> Agent Login
+              </button>
+              <button
+                onClick={() => { setMobileMenu(false); if (onAdminLogin) onAdminLogin(); }}
+                className="w-full py-3 flex items-center justify-center gap-2 border border-blue-500/25 text-blue-300 font-semibold rounded-xl hover:bg-blue-500/10 transition-all"
+              >
+                <ShieldCheck size={16} /> Admin Login
+              </button>
+            </div>
             <button onClick={() => { setMobileMenu(false); handleOpenAccount(); }} className="w-full py-3 bg-gradient-brand text-white font-semibold rounded-xl">Open Account</button>
           </div>
         )}
@@ -171,7 +259,7 @@ export default function LandingPage({ onLogin, onOpenAccount, onOpenAccountBlock
               <button onClick={handleOpenAccount} className="flex items-center gap-2 px-5 sm:px-7 py-3 sm:py-4 bg-gradient-brand text-white font-bold text-sm sm:text-base rounded-2xl shadow-blue hover:-translate-y-1 hover:shadow-xl transition-all">
                 Open Account Free <ArrowRight size={18}/>
               </button>
-              <button onClick={onLogin} className="flex items-center gap-2 px-4 sm:px-6 py-3 sm:py-4 border border-blue-500/25 text-blue-300 font-semibold rounded-2xl hover:bg-blue-500/8 transition-all text-sm sm:text-base">
+              <button onClick={onAdminLogin} className="flex items-center gap-2 px-4 sm:px-6 py-3 sm:py-4 border border-blue-500/25 text-blue-300 font-semibold rounded-2xl hover:bg-blue-500/8 transition-all text-sm sm:text-base">
                 Net Banking Login <ChevronRight size={16}/>
               </button>
             </div>
@@ -385,7 +473,7 @@ export default function LandingPage({ onLogin, onOpenAccount, onOpenAccountBlock
         <p className="text-slate-400 text-base sm:text-lg">Join 2 million Indians who trust GLB Pay for their daily banking needs.</p>
         <div className="flex gap-3 sm:gap-4 justify-center mt-6 sm:mt-8 flex-wrap">
           <button onClick={handleOpenAccount} className="flex items-center gap-2 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-brand text-white font-bold text-sm sm:text-base rounded-2xl shadow-blue hover:-translate-y-1 hover:shadow-xl transition-all">Open Free Account <ArrowRight size={18}/></button>
-          <button onClick={onLogin} className="flex items-center gap-2 px-5 sm:px-6 py-3.5 sm:py-4 border border-blue-500/25 text-blue-300 font-semibold rounded-2xl hover:bg-blue-500/8 transition-all text-sm sm:text-base">Login to Net Banking</button>
+          <button onClick={onAdminLogin} className="flex items-center gap-2 px-5 sm:px-6 py-3.5 sm:py-4 border border-blue-500/25 text-blue-300 font-semibold rounded-2xl hover:bg-blue-500/8 transition-all text-sm sm:text-base">Login to Net Banking</button>
         </div>
       </section>
 

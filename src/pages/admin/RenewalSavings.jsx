@@ -171,80 +171,81 @@ export default function RenewalSavings() {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  
+  if (!formData.associateCode) {
+    setError("Please enter Associate Code");
+    return;
+  }
+  if (!formData.accountNumber) {
+    setError("Please enter Account Number");
+    return;
+  }
+  if (!formData.deposit || parseFloat(formData.deposit) <= 0) {
+    setError("Please enter valid Deposit amount");
+    return;
+  }
+
+  setProcessing(true);
+  setError("");
+  
+  try {
+    const token = localStorage.getItem("glbpay_admin_token");
     
-    if (!formData.associateCode) {
-      setError("Please enter Associate Code");
-      return;
-    }
-    if (!formData.accountNumber) {
-      setError("Please enter Account Number");
-      return;
-    }
-    if (!formData.deposit || parseFloat(formData.deposit) <= 0) {
-      setError("Please enter valid Deposit amount");
-      return;
-    }
+    // ✅ Sahi Payload
+    const payload = {
+      accountno: formData.accountNumber,
+      holdername: formData.holderName,
+      phone: formData.phoneNumber,
+      branch: formData.branchName,
+      deposit_amount: parseFloat(formData.deposit),
+      deposit_by: formData.depositBy.toUpperCase(),   // ✅ Comma!
+      a_code: parseInt(formData.associateCode) || null
+    };
 
-    setProcessing(true);
-    setError("");
+    console.log("📤 Sending payload:", payload);
+
+    const res = await fetch("https://glbpay.onrender.com/api/home/renuwal-saving", {
+      method: "POST",
+      headers: { 
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
     
-    try {
-      const token = localStorage.getItem("glbpay_admin_token");
-      
-      // ✅ Payload as per your API
-      const payload = {
-        accountno: formData.accountNumber,
-        holdername: formData.holderName,
-        phone: formData.phoneNumber,
-        branch: formData.branchName,
-        deposit_amount: parseFloat(formData.deposit),
-        deposit_by: formData.depositBy.toUpperCase()
-      };
-
-      console.log("📤 Sending payload:", payload);
-
-      const res = await fetch("https://glbpay.onrender.com/api/home/renuwal-saving", {
-        method: "POST",
-        headers: { 
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-      
-      if (res.ok) {
-        setSuccess(true);
-        setTimeout(() => {
-          setFormData({
-            associateCode: "",
-            associateName: "",
-            accountNumber: "",
-            holderName: "",
-            phoneNumber: "",
-            branchName: "",
-            deposit: "",
-            depositBy: "bank",
-            renewalDate: new Date().toLocaleDateString('en-IN', { 
-              day: '2-digit', month: '2-digit', year: 'numeric' 
-            })
-          });
-          setAgentFound(false);
-          setAccountFound(false);
-          localStorage.removeItem("renewal_savings_form");
-        }, 3000);
-      } else {
-        setError(data.msg || "Renewal failed. Please try again.");
-      }
-    } catch (error) {
-      console.error("Renewal error:", error);
-      setError("Something went wrong. Please try again.");
-    } finally {
-      setProcessing(false);
+    if (res.ok) {
+      setSuccess(true);
+      setTimeout(() => {
+        setFormData({
+          associateCode: "",
+          associateName: "",
+          accountNumber: "",
+          holderName: "",
+          phoneNumber: "",
+          branchName: "",
+          deposit: "",
+          depositBy: "bank",
+          renewalDate: new Date().toLocaleDateString('en-IN', { 
+            day: '2-digit', month: '2-digit', year: 'numeric' 
+          })
+        });
+        setAgentFound(false);
+        setAccountFound(false);
+        localStorage.removeItem("renewal_savings_form");
+      }, 3000);
+    } else {
+      setError(data.msg || "Renewal failed. Please try again.");
     }
-  };
+  } catch (error) {
+    console.error("Renewal error:", error);
+    setError("Something went wrong. Please try again.");
+  } finally {
+    setProcessing(false);
+  }
+};
 
   const handleReset = () => {
     setFormData({

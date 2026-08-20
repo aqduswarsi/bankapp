@@ -6,12 +6,14 @@ import ConsumersPage from "./admin/ConsumersPage";
 import AddConsumerPage from "./admin/AddConsumerPage";
 import SavingsAccountPage from "./admin/SavingsAccountPage";
 import ViewAccountsPage from "./admin/ViewAccountsPage";
-import AgentList from "./admin/AgentList";
+import AgentList from "./admin/AgentList";  
 import RenewalSavings from "./admin/RenewalSavings";
 import RenewalSavingList from "./admin/RenewalSavingList";
 import TransactionList from "./admin/TransactionList";
 import UpiTransactionList from "./admin/UpiTransactionList";
 import ConsumerTransactions from "./admin/ConsumerTransactions";
+import AccountStatement from './admin/AccountStatement';
+
 
 export default function AdminDashboard({ admin, onLogout }) {
   const [active, setActive] = useState(() => {
@@ -72,6 +74,8 @@ export default function AdminDashboard({ admin, onLogout }) {
       // Switch mein
       case "consumer-transactions":
         return <ConsumerTransactions />;
+        case "account-statement":
+  return <AccountStatement />;
       default:
         return <DashboardPage />;
     }

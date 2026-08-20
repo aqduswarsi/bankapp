@@ -165,7 +165,7 @@ const initForm = {
   pCity: '', pDistrict: '', pState: '',
 
   // Step 4 – Account
-  accountType: 'savings', branchPref: '', currency: 'INR',
+  membershipId: '', accountType: 'savings', branchPref: '', currency: 'INR',
   operatingMode: 'self', initialDeposit: '',
 
   // Step 5 – KYC & Nominee
@@ -256,6 +256,7 @@ export default function OpenAccountForm({ onBack, onSuccess }) {
       if (!form.state)  e.state = 'State required';
     }
     if (step === 4) {
+      if (!form.membershipId) e.membershipId = 'Enter consumer membership ID';
       if (!form.accountType)  e.accountType = 'Select account type';
       if (!form.initialDeposit || isNaN(form.initialDeposit)) e.initialDeposit = 'Enter initial deposit amount';
     }
@@ -280,10 +281,73 @@ export default function OpenAccountForm({ onBack, onSuccess }) {
   const prev = () => { setStep(s => Math.max(s - 1, 1)); topRef.current?.scrollIntoView({ behavior:'smooth' }); };
 
   const handleSubmit = async () => {
-    setSubmitting(true);
-    await new Promise(r => setTimeout(r, 2200));
-    setSubmitting(false);
-    setSubmitted(true);
+    try {
+      setSubmitting(true);
+      const token = localStorage.getItem("glbpay_admin_token") || localStorage.getItem("glbpay_agent_token");
+
+      // ✅ Agent code localStorage se lo
+      const agentData = JSON.parse(localStorage.getItem("glbpay_agent_data") || "{}");
+      const savedAgentPhone = localStorage.getItem("glbpay_agent_phone");
+      const agentCode = agentData.agentcode || savedAgentPhone || "5217891313";
+
+      // ✅ Payload prepare karo
+      const payload = {
+        branch: form.branchPref || "Main Branch",
+        membership_id: parseInt(form.membershipId), // ✅ Form se membership_id
+        account_holder: `${form.firstName} ${form.lastName}`.trim(),
+        father_husband: form.fatherName || "",
+        dob: form.dob || "",
+        gender: form.gender || "",
+        merital: form.maritalStatus || "",
+        occupation: form.occupation || "",
+        phone: form.mobile || "",
+        email: form.email || "",
+        city: form.city || "",
+        state: form.state || "",
+        pincode: form.pincode || "",
+        address: form.addressLine1 || "",
+        aadhar: form.aadhaarNumber?.replace(/\s/g, '') || "",
+        pan: form.panNumber || "",
+        voter: "",
+        initital_d: form.initialDeposit || "0",
+        minimum_d: "1000",
+        interest: "7.2",
+        opening_date: new Date().toISOString().split('T')[0],
+        nominee_name: `${form.nomineeFirstName} ${form.nomineeLastName}`.trim(),
+        relation: form.nomineeRelation || "",
+        n_dob: form.nomineeDob || "",
+        n_contact: form.nomineeMobile || "",
+        a_name: "Admin",
+        a_code: 1234,
+        agent_code: String(agentCode)   // ✅ YEH IMPORTANT HAI!
+      };
+
+      console.log("📤 Sending payload:", payload);
+
+      const res = await fetch("http://localhost:3200/api/home/open-saving-account", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${token}`
+        },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await res.json();
+      console.log("📥 Response:", data);
+
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        alert(data.msg || data.message || "Failed to open account");
+      }
+
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Something went wrong while connecting to the server");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   // ── SUCCESS SCREEN ────────────────────────────
@@ -590,6 +654,20 @@ export default function OpenAccountForm({ onBack, onSuccess }) {
           {step === 4 && (
             <div className="flex flex-col gap-6 animate-fade-up">
               <SectionHead icon={CreditCard} title="Account Details" desc="Choose the type of account and your preferences"/>
+
+              {/* ✅ NAYA FIELD — Consumer Membership ID */}
+              <div>
+                <Label required>Consumer Membership ID</Label>
+                <Input
+                  icon={User}
+                  type="number"
+                  placeholder="Enter consumer 10-digit membership ID"
+                  value={form.membershipId || ""}
+                  onChange={(e) => set("membershipId", e.target.value)}
+                  error={err("membershipId")}
+                  hint="Consumer ka membership number (e.g. 6352904730)"
+                />
+              </div>
 
               <div>
                 <Label required>Account Type</Label>
