@@ -26,7 +26,7 @@ export default function AgentLoginPage({ onAgentLogin, onBack }) {
     try {
       console.log("🔍 Attempting Agent login with agentcode:", agentCode);
 
-      const res = await fetch("http://localhost:3200/api/home/agent-login", {
+      const res = await fetch("https://glbpay.onrender.com/api/home/agent-login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

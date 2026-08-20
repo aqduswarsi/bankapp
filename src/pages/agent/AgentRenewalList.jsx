@@ -20,7 +20,7 @@ export default function AgentRenewalList({ agent }) {
       const token = localStorage.getItem("glbpay_agent_token");
 
       // ✅ AGENT RENEWAL API — Sirf is agent ki renewals
-      const res = await fetch("http://localhost:3200/api/home/agent-renewals", {
+      const res = await fetch("https://glbpay.onrender.com/api/home/agent-renewals", {
         headers: { Authorization: `Bearer ${token}` },
       });
 

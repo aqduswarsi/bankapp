@@ -22,7 +22,7 @@ export default function AgentAccountList({ agent }) {
       const token = localStorage.getItem("glbpay_agent_token");
 
       // ✅ AGENT ACCOUNT API — Sirf is agent ke accounts
-      const res = await fetch("http://localhost:3200/api/home/agent-accounts", {
+      const res = await fetch("https://glbpay.onrender.com/api/home/agent-accounts", {
         headers: { Authorization: `Bearer ${token}` },
       });
 

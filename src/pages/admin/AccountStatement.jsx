@@ -36,7 +36,7 @@ export default function AccountStatement() {
       setLoading(true);
       const token = localStorage.getItem("glbpay_admin_token");
       const res = await fetch(
-        `http://localhost:3200/api/home/statement/${accountNumber}?filter=${filter}`,
+        `https://glbpay.onrender.com/api/home/statement/${accountNumber}?filter=${filter}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
       const data = await res.json();

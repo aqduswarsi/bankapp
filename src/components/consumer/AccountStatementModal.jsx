@@ -28,10 +28,10 @@ export default function AccountStatementModal({ account, onClose }) {
       const token = localStorage.getItem("glbpay_consumer_token");
 
       // ✅ Selected account ka statement fetch karo
-      let url = `http://localhost:3200/api/home/statement/${account.accountNumber}?filter=${filter}`;
+      let url = `https://glbpay.onrender.com/api/home/statement/${account.accountNumber}?filter=${filter}`;
 
       if (filter === "custom" && fromDate && toDate) {
-        url = `http://localhost:3200/api/home/statement/${account.accountNumber}?filter=custom&from=${fromDate}&to=${toDate}`;
+        url = `https://glbpay.onrender.com/api/home/statement/${account.accountNumber}?filter=custom&from=${fromDate}&to=${toDate}`;
       }
 
       const res = await fetch(url, {
