@@ -45,7 +45,7 @@ export default function ConsumerTransactionsPage({ consumer }) {
   const fetchAccounts = async () => {
     try {
       const token = localStorage.getItem("glbpay_consumer_token");
-      const res = await fetch("https://glbpay.onrender.com/api/home/my-accounts", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/home/my-accounts", {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -77,7 +77,7 @@ export default function ConsumerTransactionsPage({ consumer }) {
       }
 
       const res = await fetch(
-        `https://glbpay.onrender.com/api/home/consumer-txn/${consumerId}?limit=500`,
+        `https://glbpay-master.onrender.com/api/home/consumer-txn/${consumerId}?limit=500`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 

@@ -20,7 +20,7 @@ export default function ConsumerProfilePage({ consumer }) {
       setLoading(true);
       const token = localStorage.getItem("glbpay_consumer_token");
       
-      const res = await fetch("https://glbpay.onrender.com/api/app/consumer-profile", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/app/consumer-profile", {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();

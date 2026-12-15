@@ -31,7 +31,7 @@ export default function ViewAccountsPage() {
     try {
       setLoading(true);
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch("https://glbpay.onrender.com/api/home/all-saving-account", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/home/all-saving-account", {
         headers: { Authorization: `Bearer ${token}` },
       });
       const result = await res.json();
@@ -79,7 +79,7 @@ export default function ViewAccountsPage() {
     setDeleting(true);
     try {
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch(`https://glbpay.onrender.com/api/home/delete-saving-account/${accountToDelete._id}`, {
+      const res = await fetch(`https://glbpay-master.onrender.com/api/home/delete-saving-account/${accountToDelete._id}`, {
         method: "DELETE",
         headers: { Authorization: `Bearer ${token}` },
       });

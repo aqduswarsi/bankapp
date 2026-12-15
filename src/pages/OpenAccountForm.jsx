@@ -324,7 +324,7 @@ export default function OpenAccountForm({ onBack, onSuccess }) {
 
       console.log("📤 Sending payload:", payload);
 
-      const res = await fetch("https://glbpay.onrender.com/api/home/open-saving-account", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/home/open-saving-account", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

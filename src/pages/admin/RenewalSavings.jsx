@@ -93,7 +93,7 @@ export default function RenewalSavings() {
     
     try {
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch(`https://glbpay.onrender.com/api/home/fetch-agent/${formData.associateCode}`, {
+      const res = await fetch(`https://glbpay-master.onrender.com/api/home/fetch-agent/${formData.associateCode}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -128,7 +128,7 @@ export default function RenewalSavings() {
     
     try {
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch(`https://glbpay.onrender.com/api/home/fetch-accounts/${formData.accountNumber}`, {
+      const res = await fetch(`https://glbpay-master.onrender.com/api/home/fetch-accounts/${formData.accountNumber}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();
@@ -206,7 +206,7 @@ const handleSubmit = async (e) => {
 
     console.log("📤 Sending payload:", payload);
 
-    const res = await fetch("https://glbpay.onrender.com/api/home/renuwal-saving", {
+    const res = await fetch("https://glbpay-master.onrender.com/api/home/renuwal-saving", {
       method: "POST",
       headers: { 
         "Content-Type": "application/json",

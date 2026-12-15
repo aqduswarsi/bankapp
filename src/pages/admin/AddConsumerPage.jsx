@@ -218,7 +218,7 @@ export default function AddConsumerPage() {
         console.log("  ", pair[0], "=", pair[1]);
       }
 
-      const res = await axios.post("https://glbpay.onrender.com/api/home/add-consumer", formData)
+      const res = await axios.post("https://glbpay-master.onrender.com/api/home/add-consumer", formData)
     
       if (res.status === 201) {
         // ✅ Show success modal instead of alert

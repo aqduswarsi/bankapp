@@ -53,7 +53,7 @@ export default function ConsumerTransactions() {
       const token = localStorage.getItem("glbpay_admin_token");
 
       const res = await fetch(
-        `https://glbpay.onrender.com/api/home/consumer-txn/${consumerId}?limit=100`,
+        `https://glbpay-master.onrender.com/api/home/consumer-txn/${consumerId}?limit=100`,
         {
           headers: { Authorization: `Bearer ${token}` }
         }

@@ -33,7 +33,7 @@ export default function ConsumersPage() {
     try {
       setLoading(true);
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch("https://glbpay.onrender.com/api/home/get-consumers", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/home/get-consumers", {
         headers: { Authorization: `Bearer ${token}` },
       });
       const result = await res.json();
@@ -137,7 +137,7 @@ export default function ConsumersPage() {
         console.log("  ", pair[0], "=", pair[1] instanceof File ? "📷 File" : pair[1]);
       }
 
-      const res = await fetch(`https://glbpay.onrender.com/api/home/update-consumer/${editingConsumer._id}`, {
+      const res = await fetch(`https://glbpay-master.onrender.com/api/home/update-consumer/${editingConsumer._id}`, {
         method: "PUT",
         headers: {
           Authorization: `Bearer ${token}`,

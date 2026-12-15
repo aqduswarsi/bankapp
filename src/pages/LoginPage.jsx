@@ -31,7 +31,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
       // ✅ Try Admin login first (if email or username)
       if (identifier.includes('@') || identifier.length > 10) {
         console.log("🔍 Trying Admin login...");
-        res = await fetch("https://glbpay.onrender.com/api/home/admin-login", {
+        res = await fetch("https://glbpay-master.onrender.com/api/home/admin-login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ 
@@ -60,7 +60,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
       
       // ✅ Try User login (phone number)
       console.log("🔍 Trying User login...");
-      res = await fetch("https://glbpay.onrender.com/api/home/user-login", {
+      res = await fetch("https://glbpay-master.onrender.com/api/home/user-login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ 
@@ -81,7 +81,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
       } else {
         // ✅ Fallback: Try Admin login if user fails
         console.log("🔍 Trying Admin login (fallback)...");
-        res = await fetch("https://glbpay.onrender.com/api/home/admin-login", {
+        res = await fetch("https://glbpay-master.onrender.com/api/home/admin-login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ 

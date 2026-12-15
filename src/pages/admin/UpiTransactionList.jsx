@@ -22,7 +22,7 @@ export default function UpiTransactionList() {
       
       // ✅ NEW API — Sirf External Transactions (NA branch)
       const res = await fetch(
-        "https://glbpay.onrender.com/api/home/admin/external-transactions?limit=100",
+        "https://glbpay-master.onrender.com/api/home/admin/external-transactions?limit=100",
         {
           headers: { Authorization: `Bearer ${token}` }
         }

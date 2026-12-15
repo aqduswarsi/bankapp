@@ -26,7 +26,7 @@ export default function TransactionList() {
     try {
       setLoading(true);
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch("https://glbpay.onrender.com/api/home/fetch-all-renuwal-list", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/home/fetch-all-renuwal-list", {
         headers: { Authorization: `Bearer ${token}` }
       });
       const data = await res.json();

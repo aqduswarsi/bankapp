@@ -35,7 +35,7 @@ export default function ConsumerLoginPage({ onConsumerLogin, onBack }) {
 
       // 1️⃣ Attempt: consumerid as Number/String
       try {
-        res = await fetch("https://glbpay.onrender.com/api/home/consumer-login", {
+        res = await fetch("https://glbpay-master.onrender.com/api/home/consumer-login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -52,7 +52,7 @@ export default function ConsumerLoginPage({ onConsumerLogin, onBack }) {
       // 2️⃣ Secondary Attempt: consumerid as String if numeric attempt failed
       if (!res || !res.ok || !data?.token) {
         try {
-          const res2 = await fetch("https://glbpay.onrender.com/api/home/consumer-login", {
+          const res2 = await fetch("https://glbpay-master.onrender.com/api/home/consumer-login", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

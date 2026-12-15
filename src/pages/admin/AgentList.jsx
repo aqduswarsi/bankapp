@@ -61,7 +61,7 @@ export default function AgentList() {
       setLoading(true);
       const token = localStorage.getItem("glbpay_admin_token");
       const res = await fetch(
-        "https://glbpay.onrender.com/api/home/fetch-all-agents",
+        "https://glbpay-master.onrender.com/api/home/fetch-all-agents",
         {
           headers: { Authorization: `Bearer ${token}` },
         }
@@ -94,7 +94,7 @@ export default function AgentList() {
     setSubmitting(true);
     try {
       const token = localStorage.getItem("glbpay_admin_token");
-      const res = await fetch("https://glbpay.onrender.com/api/home/add-agent", {
+      const res = await fetch("https://glbpay-master.onrender.com/api/home/add-agent", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -158,7 +158,7 @@ export default function AgentList() {
       }
 
       const res = await fetch(
-        `https://glbpay.onrender.com/api/home/update-agent/${editingAgent._id}`,
+        `https://glbpay-master.onrender.com/api/home/update-agent/${editingAgent._id}`,
         {
           method: "PUT",
           headers: {
@@ -198,7 +198,7 @@ export default function AgentList() {
     try {
       const token = localStorage.getItem("glbpay_admin_token");
       const res = await fetch(
-        `https://glbpay.onrender.com/api/home/delete-agent/${agentToDelete._id}`,
+        `https://glbpay-master.onrender.com/api/home/delete-agent/${agentToDelete._id}`,
         {
           method: "DELETE",
           headers: {

@@ -125,7 +125,7 @@ export default function SavingsAccountPage() {
       };
       console.log("📤 Sending payload:", payload);
 
-      const resmain = await fetch("https://glbpay.onrender.com/api/home/open-saving-account", {
+      const resmain = await fetch("https://glbpay-master.onrender.com/api/home/open-saving-account", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

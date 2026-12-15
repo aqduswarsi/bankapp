@@ -21,7 +21,7 @@ export default function DashboardPage() {
       try {
         setStats(prev => ({ ...prev, loading: true }));
         const token = localStorage.getItem("glbpay_admin_token");
-        const res = await fetch("https://glbpay.onrender.com/api/home/total-consumer-accounts", {
+        const res = await fetch("https://glbpay-master.onrender.com/api/home/total-consumer-accounts", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();

@@ -28,7 +28,7 @@ export default function ConsumerDashboardPage({ consumer }) {
       let fetchedAccounts = [];
 
       try {
-        const res = await fetch("https://glbpay.onrender.com/api/home/my-accounts", {
+        const res = await fetch("https://glbpay-master.onrender.com/api/home/my-accounts", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
@@ -51,7 +51,7 @@ export default function ConsumerDashboardPage({ consumer }) {
 
       if (fetchedAccounts.length === 0) {
         try {
-          const res2 = await fetch("https://glbpay.onrender.com/api/home/all-saving-account", {
+          const res2 = await fetch("https://glbpay-master.onrender.com/api/home/all-saving-account", {
             headers: { Authorization: `Bearer ${token}` },
           });
           const data2 = await res2.json();

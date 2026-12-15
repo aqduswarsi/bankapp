@@ -1,10 +1,15 @@
 import { useState, useEffect } from "react";
-import { Wallet, Eye, EyeOff, CreditCard, Building2, Hash, FileText } from "lucide-react";
+import { Wallet, Eye, EyeOff, CreditCard, Building2, Hash, FileText, LockKeyhole, X } from "lucide-react";
 
 export default function ConsumerAccountsPage({ consumer }) {
   const [accounts, setAccounts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [visibleBalances, setVisibleBalances] = useState({});
+  const [accountBalances, setAccountBalances] = useState({});
+  const [balanceAccount, setBalanceAccount] = useState(null);
+  const [balancePin, setBalancePin] = useState("");
+  const [balanceError, setBalanceError] = useState("");
+  const [checkingBalance, setCheckingBalance] = useState(false);
 
   useEffect(() => {
     fetchAccounts();
@@ -19,7 +24,7 @@ export default function ConsumerAccountsPage({ consumer }) {
       let fetchedAccounts = [];
 
       try {
-        const res = await fetch("https://glbpay.onrender.com/api/home/my-accounts", {
+        const res = await fetch("https://glbpay-master.onrender.com/api/home/my-accounts", {
           headers: { Authorization: `Bearer ${token}` },
         });
         const data = await res.json();
@@ -30,7 +35,6 @@ export default function ConsumerAccountsPage({ consumer }) {
             _id: a._id,
             accountNo: a.saving_number || a.accountNo || a.account,
             accountType: "Savings Account",
-            balance: a.initital_d || 0,
             branch: a.branch || "Main Branch",
             ifsc: a.ifsc || "GLBP0001024",
             openDate: a.opening_date || a.createdAt,
@@ -42,7 +46,7 @@ export default function ConsumerAccountsPage({ consumer }) {
 
       if (fetchedAccounts.length === 0) {
         try {
-          const res2 = await fetch("https://glbpay.onrender.com/api/home/all-saving-account", {
+          const res2 = await fetch("https://glbpay-master.onrender.com/api/home/all-saving-account", {
             headers: { Authorization: `Bearer ${token}` },
           });
           const data2 = await res2.json();
@@ -56,7 +60,6 @@ export default function ConsumerAccountsPage({ consumer }) {
             _id: a._id,
             accountNo: a.saving_number,
             accountType: "Savings Account",
-            balance: a.initital_d || 0,
             branch: a.branch || "Main Branch",
             ifsc: a.ifsc || "GLBP0001024",
             openDate: a.opening_date || a.createdAt,
@@ -74,8 +77,112 @@ export default function ConsumerAccountsPage({ consumer }) {
     }
   };
 
-  const toggleBalance = (accId) => {
-    setVisibleBalances((prev) => ({ ...prev, [accId]: !prev[accId] }));
+  const toggleBalance = (acc, accId) => {
+    if (visibleBalances[accId]) {
+      setVisibleBalances((prev) => ({ ...prev, [accId]: false }));
+      return;
+    }
+
+    setBalanceAccount({ ...acc, balanceKey: accId });
+    setBalancePin("");
+    setBalanceError("");
+  };
+
+  const closeBalancePrompt = () => {
+    if (checkingBalance) return;
+    setBalanceAccount(null);
+    setBalancePin("");
+    setBalanceError("");
+  };
+
+  const handleCheckBalance = async (event) => {
+    event.preventDefault();
+    if (!balanceAccount || checkingBalance) return;
+
+    if (balancePin.length !== 4) {
+      setBalanceError("Please enter your 4-digit UPI PIN.");
+      return;
+    }
+
+    const token = localStorage.getItem("glbpay_consumer_token");
+    if (!token) {
+      setBalanceError("Please log in again to view your account balance.");
+      return;
+    }
+
+    setCheckingBalance(true);
+    setBalanceError("");
+
+    try {
+      const response = await fetch("https://glbpay-master.onrender.com/api/app/account-balance", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          accountNumber: balanceAccount.accountNo,
+          upiPin: balancePin,
+        }),
+      });
+      const pinResult = await response.json();
+
+      if (!response.ok) {
+        throw new Error(pinResult?.msg || "UPI PIN verification failed.");
+      }
+
+      const accountsResponse = await fetch("https://glbpay-master.onrender.com/api/home/my-accounts", {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+      const accountsResult = await accountsResponse.json();
+
+      if (!accountsResponse.ok) {
+        throw new Error(accountsResult?.msg || "Unable to load your accounts.");
+      }
+
+      if (!Array.isArray(accountsResult?.data)) {
+        throw new Error("The accounts response did not include account data.");
+      }
+
+      const matchingAccount = accountsResult.data.find(
+        (account) => String(account?.saving_number) === String(balanceAccount.accountNo),
+      );
+
+      if (!matchingAccount) {
+        throw new Error("The selected account was not found in your account list.");
+      }
+
+      const balanceValue = matchingAccount.initital_d;
+      const balance = Number(balanceValue);
+      if (
+        balanceValue === null ||
+        balanceValue === undefined ||
+        balanceValue === "" ||
+        !Number.isFinite(balance)
+      ) {
+        throw new Error("A valid balance was not returned for this account.");
+      }
+
+      setAccountBalances((previous) => ({
+        ...previous,
+        [balanceAccount.balanceKey]: balance,
+      }));
+      setVisibleBalances((previous) => ({
+        ...previous,
+        [balanceAccount.balanceKey]: true,
+      }));
+      setBalanceAccount(null);
+    } catch (error) {
+      console.error("Error verifying PIN or fetching account balance:", error);
+      setBalanceError(error.message || "Unable to verify your PIN or load your balance.");
+    } finally {
+      setBalancePin("");
+      setCheckingBalance(false);
+    }
   };
 
   const formatCurrency = (amount) => {
@@ -166,10 +273,11 @@ export default function ConsumerAccountsPage({ consumer }) {
                     <p className="text-[10px] text-slate-400 uppercase tracking-wider mb-1">Available Balance</p>
                     <div className="flex items-center gap-2.5">
                       <p className={`text-2xl font-bold ${isVisible ? g.text : "text-slate-400"}`}>
-                        {isVisible ? formatCurrency(acc.balance) : "₹ ●●,●●●.●●"}
+                        {isVisible ? formatCurrency(accountBalances[accKey]) : "₹ ●●,●●●.●●"}
                       </p>
                       <button
-                        onClick={() => toggleBalance(accKey)}
+                        onClick={() => toggleBalance(acc, accKey)}
+                        aria-label={isVisible ? "Hide balance" : "Check balance"}
                         className={`p-2 rounded-lg transition-all ${isVisible ? "bg-white/10 hover:bg-white/15" : "bg-white/5 hover:bg-white/10"}`}
                       >
                         {isVisible ? <EyeOff size={16} className="text-slate-400" /> : <Eye size={16} className={g.text} />}
@@ -230,6 +338,80 @@ export default function ConsumerAccountsPage({ consumer }) {
               </div>
             );
           })}
+        </div>
+      )}
+
+      {balanceAccount && (
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          onClick={closeBalancePrompt}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="check-balance-title"
+            className="relative w-full max-w-sm bg-[#140608] border border-[#E63946]/30 rounded-[18px] p-6 shadow-2xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              onClick={closeBalancePrompt}
+              disabled={checkingBalance}
+              aria-label="Close"
+              className="absolute top-4 right-4 text-slate-400 hover:text-white disabled:opacity-50"
+            >
+              <X size={20} />
+            </button>
+            <div className="w-11 h-11 rounded-xl bg-[#E63946]/15 border border-[#E63946]/30 flex items-center justify-center mb-4">
+              <LockKeyhole size={20} className="text-[#E63946]" />
+            </div>
+            <h2 id="check-balance-title" className="text-xl font-bold text-white">
+              Check account balance
+            </h2>
+            <p className="text-sm text-slate-400 mt-1 mb-5">
+              Enter your 4-digit UPI PIN for account ending in {String(balanceAccount.accountNo).slice(-4)}.
+            </p>
+            <form onSubmit={handleCheckBalance}>
+              <input
+                autoFocus
+                type="password"
+                inputMode="numeric"
+                autoComplete="off"
+                maxLength={4}
+                pattern="[0-9]{4}"
+                value={balancePin}
+                onChange={(event) => {
+                  setBalancePin(event.target.value.replace(/\D/g, "").slice(0, 4));
+                  setBalanceError("");
+                }}
+                aria-label="4-digit UPI PIN"
+                placeholder="••••"
+                className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white text-center text-xl tracking-[0.5em] placeholder:text-slate-600 focus:outline-none focus:border-[#E63946]/60"
+              />
+              {balanceError && (
+                <p className="text-sm text-red-400 mt-3" role="alert">
+                  {balanceError}
+                </p>
+              )}
+              <div className="flex gap-3 mt-5">
+                <button
+                  type="button"
+                  onClick={closeBalancePrompt}
+                  disabled={checkingBalance}
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 disabled:opacity-50"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={checkingBalance || balancePin.length !== 4}
+                  className="flex-1 px-4 py-2.5 rounded-xl bg-[#E63946] text-white font-semibold hover:bg-[#d32f3d] disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  {checkingBalance ? "Checking..." : "Check balance"}
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       )}
     </div>

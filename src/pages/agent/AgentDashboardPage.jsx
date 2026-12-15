@@ -16,7 +16,7 @@ export default function AgentDashboardPage({ agent }) {
         const token = localStorage.getItem("glbpay_agent_token");
 
         // ✅ AGENT DASHBOARD API — Sirf is agent ke data
-        const res = await fetch("https://glbpay.onrender.com/api/home/agent-dashboard", {
+        const res = await fetch("https://glbpay-master.onrender.com/api/home/agent-dashboard", {
           headers: { Authorization: `Bearer ${token}` },
         });
 
