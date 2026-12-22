@@ -2,12 +2,13 @@ import { useState } from "react";
 import {
   LogOut, ChevronLeft, ChevronDown, LayoutDashboard, Users, UserPlus,
   Wallet, Eye, Banknote, UserCog, UserCheck, RefreshCw, Calendar,
-  FileText, List, ArrowRightLeft
+  FileText, List, ArrowRightLeft, BellRing
 } from "lucide-react";
 import logoImg from "../../assets/logo.png";
 
 const adminNav = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "payment-requests", label: "Payment Requests", icon: BellRing },
 ];
 
 const consumerChildren = [

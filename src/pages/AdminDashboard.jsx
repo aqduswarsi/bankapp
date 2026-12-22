@@ -1,3 +1,4 @@
+import PaymentRequests from "../components/admin/PaymentRequests";
 import { useState, useEffect } from "react";
 import AdminSidebar from "../components/admin/AdminSidebar";
 import AdminTopBar from "../components/admin/AdminTopBar";
@@ -109,7 +110,10 @@ export default function AdminDashboard({ admin, onLogout }) {
         className={`transition-all duration-300 pt-[70px] min-h-screen relative z-10
         ${collapsed ? "md:ml-[72px]" : "md:ml-[260px]"} ml-0`}
       >
-        <div className="p-4 sm:p-6 md:p-8">{renderPage()}</div>
+        <div className="p-4 sm:p-6 md:p-8">
+          <PaymentRequests token={admin?.token} page={active === "payment-requests"} />
+          {active !== "payment-requests" && renderPage()}
+        </div>
       </main>
     </div>
   );
