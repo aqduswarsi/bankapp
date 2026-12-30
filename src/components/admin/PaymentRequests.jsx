@@ -22,6 +22,29 @@ function ring(ctx) {
 }
 
 function Request({ item, now, decide, disabled }) {
+  if (item.bank) {
+    const { beneficiary, name, branch, ifsc, note } = item.bank;
+    return (
+      <article className="rounded-2xl border border-sky-400/40 bg-[#101a30] p-5">
+        <strong className="text-2xl">{money.format(item.paise / 100)}</strong>
+        <p className="text-sm text-slate-300">{new Date(item.createdAt).toLocaleString()}</p>
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 my-4 text-sm">
+          {Object.entries({ Sender: item.holder, GLB: item.account, Phone: item.phone,
+            Beneficiary: beneficiary, Account: item.to, IFSC: ifsc, Bank: name, Branch: branch,
+            Remark: note || "—", Reference: item._id }).map(([label, value]) =>
+            <div key={label} className="contents"><dt className="text-slate-400">{label}</dt>
+              <dd className="select-all break-all font-semibold"><bdi>{value}</bdi></dd></div>)}
+        </dl>
+        <p className="text-sm text-amber-100">Verify the account, IFSC and beneficiary in the company bank app. Approve only after payment succeeds. Reject only if unpaid.</p>
+        <div className="grid grid-cols-2 gap-3 mt-4">
+          <button disabled={disabled} onClick={() => decide(item, "approve")}
+            className="rounded-xl bg-emerald-400 text-emerald-950 py-3 font-bold disabled:opacity-40">Approve</button>
+          <button disabled={disabled} onClick={() => decide(item, "reject")}
+            className="rounded-xl border border-rose-400/40 text-rose-300 py-3 font-bold disabled:opacity-40">Reject</button>
+        </div>
+      </article>
+    );
+  }
   const seconds = Math.max(0, Math.ceil((Date.parse(item.expiresAt) - now) / 1000));
   const uri = "upi://pay?" + new URLSearchParams({
     pa: item.to, am: (item.paise / 100).toFixed(2), cu: "INR"
@@ -57,6 +80,7 @@ function Request({ item, now, decide, disabled }) {
 }
 
 export default function PaymentRequests({ token, page }) {
+  const [tab, setTab] = useState(null);
   const [queue, setQueue] = useState({ pending: [], recent: [] });
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -110,8 +134,9 @@ export default function PaymentRequests({ token, page }) {
         setNow(data.now);
         setQueue(data);
         setError("");
-        if (data.pending.some(row => !seen.current.has(row._id))) ring(audio.current);
-        seen.current = new Set(data.pending.map(row => row._id));
+        const all = [...data.pending, ...(data.bankPending || [])];
+        if (all.some(row => !seen.current.has(row._id))) ring(audio.current);
+        seen.current = new Set(all.map(row => row._id));
       } catch (err) {
         if (!stopped) setError(err.message || "Cannot refresh requests.");
       } finally {
@@ -127,7 +152,12 @@ export default function PaymentRequests({ token, page }) {
     };
   }, [token, revision, busy]);
 
-  const count = queue.pending.length;
+  const banks = queue.bankPending || [];
+  const count = queue.pending.length + banks.length;
+  const bank = (!page && (!banks.length || !queue.pending.length))
+    ? !!banks.length : (tab ?? (!queue.pending.length && !!banks.length));
+  const pending = bank ? banks : queue.pending;
+  const recent = bank ? queue.bankRecent || [] : queue.recent;
   useEffect(() => {
     if (!count) return;
     const timer = setInterval(() => setNow(Date.now() + offset.current), 300);
@@ -141,7 +171,10 @@ export default function PaymentRequests({ token, page }) {
   }, [notice]);
 
   async function decide(item, action) {
-    if (lock.current || Date.parse(item.expiresAt) <= Date.now() + offset.current) return;
+    if (lock.current || (!item.bank && Date.parse(item.expiresAt) <= Date.now() + offset.current)) return;
+    if (item.bank && !window.confirm(action === "approve"
+      ? "Confirm payment of " + money.format(item.paise / 100) + " to " + item.to + " succeeded and debit GLB?"
+      : "Confirm no payment was made and release the hold?")) return;
     lock.current = true;
     setBusy(true);
     try {
@@ -151,7 +184,8 @@ export default function PaymentRequests({ token, page }) {
       if (!response.ok) throw new Error();
       const result = await response.json();
       setNotice(result.status === "approved" ? "Approved · GLB debit posted" : "Rejected · Hold released");
-      setQueue(old => ({ ...old, pending: old.pending.filter(x => x._id !== item._id) }));
+      const key = item.bank ? "bankPending" : "pending";
+      setQueue(old => ({ ...old, [key]: old[key].filter(x => x._id !== item._id) }));
     } catch {
       setError("Decision not confirmed. Check the request history before taking further action.");
       setNotice("Check request history. Do not pay twice.");
@@ -172,19 +206,26 @@ export default function PaymentRequests({ token, page }) {
         <h2 className="text-lg font-semibold">Pending requests · {count}</h2>
       </div>}
       {(page || count > 0) && !sound && <p className="text-xs px-3 text-slate-300">Tap anywhere on the dashboard to enable sound.</p>}
+      <div className="flex gap-2 px-2">
+        {["UPI notifications", "Bank transfer notifications"].map((label, i) =>
+          <button key={label} aria-pressed={bank === !!i} onClick={() => setTab(!!i)}
+            className={`rounded-xl px-3 py-2 text-sm font-semibold ${bank === !!i ? "bg-sky-400 text-slate-950" : "bg-slate-800 text-slate-200"}`}>
+            {label} · {i ? banks.length : queue.pending.length}
+          </button>)}
+      </div>
       {error && <p role="alert" className="p-3 text-rose-300">{error}</p>}
       <style>{'@keyframes glbPulse{50%{box-shadow:inset 0 0 0 4px #fbbf24}} @media(prefers-reduced-motion:no-preference){.glb-pulse{animation:glbPulse .65s ease-in-out 4}}'}</style>
       <div className={page ? "grid grid-cols-1 xl:grid-cols-2 gap-4" : "space-y-3"}>
-        {queue.pending.map(item => <div key={item._id} className="glb-pulse rounded-2xl p-1">
+        {pending.map(item => <div key={item._id} className="glb-pulse rounded-2xl p-1">
           <Request item={item} now={now} decide={decide} disabled={busy || !!error} />
         </div>)}
       </div>
       {page && <>
-        {!count && !error && <p className="text-slate-400 px-3">Waiting for new payments…</p>}
+        {!pending.length && !error && <p className="text-slate-400 px-3">Waiting for new payments…</p>}
         <h2 className="font-semibold text-lg">Recent decisions</h2>
         <div className="divide-y divide-slate-700 rounded-2xl bg-slate-900 px-4">
-          {queue.recent.map(row => <div key={row._id} className="flex flex-wrap justify-between items-center gap-3 py-4 text-sm">
-            <div className="min-w-0"><p className="break-all">{row.to}</p>
+          {recent.map(row => <div key={row._id} className="flex flex-wrap justify-between items-center gap-3 py-4 text-sm">
+            <div className="min-w-0"><p className="break-all">{row.bank && row.bank.beneficiary + " · "}{row.to}</p>
               <p className="text-xs text-slate-400">{row.holder} · …{row._id.slice(-8)} · {new Date(row.createdAt).toLocaleString()}</p></div>
             <strong>{money.format(row.paise / 100)}</strong>
             <span className={row.status === "approved" ? "text-emerald-300" : "text-amber-300"}>{row.status}</span>

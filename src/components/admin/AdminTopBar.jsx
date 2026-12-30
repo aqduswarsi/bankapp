@@ -1,7 +1,7 @@
 import { Search, Shield, Bell, ChevronDown, Menu } from "lucide-react";
 
 const titles = {
-  "payment-requests": { title: "Payment Requests", sub: "External UPI payments" },
+  "payment-requests": { title: "Payment Requests", sub: "UPI and bank transfers" },
   dashboard: { title: "Dashboard", sub: "Overview & quick actions" },
   consumers: { title: "All Consumers", sub: "Manage registered consumers" },
   "add-consumer": { title: "Add Consumer", sub: "Register a new consumer" },
