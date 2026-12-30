@@ -19,6 +19,7 @@ import AccountStatement from './admin/AccountStatement';
 export default function AdminDashboard({ admin, onLogout }) {
   const [active, setActive] = useState(() => {
     const saved = localStorage.getItem("glbpay_admin_active_tab");
+    if (saved === "payment-requests") return "upi-notifications";
     return saved || "dashboard";
   });
 
@@ -27,6 +28,9 @@ export default function AdminDashboard({ admin, onLogout }) {
     return saved === "true" ? true : false;
   });
 
+  const [counts, setCounts] = useState({ upi: 0, bank: 0 });
+  const paymentPage = active === "upi-notifications" ? "upi"
+    : active === "bank-notifications" ? "bank" : null;
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -88,6 +92,7 @@ export default function AdminDashboard({ admin, onLogout }) {
       <div className="fixed bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0" />
 
       <AdminSidebar
+        counts={counts}
         active={active}
         setActive={setActive}
         admin={admin}
@@ -111,8 +116,8 @@ export default function AdminDashboard({ admin, onLogout }) {
         ${collapsed ? "md:ml-[72px]" : "md:ml-[260px]"} ml-0`}
       >
         <div className="p-4 sm:p-6 md:p-8">
-          <PaymentRequests token={admin?.token} page={active === "payment-requests"} />
-          {active !== "payment-requests" && renderPage()}
+          <PaymentRequests token={admin?.token} page={paymentPage} onCounts={setCounts} navigate={setActive} />
+          {!paymentPage && renderPage()}
         </div>
       </main>
     </div>

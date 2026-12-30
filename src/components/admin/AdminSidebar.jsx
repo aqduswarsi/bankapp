@@ -2,13 +2,17 @@ import { useState } from "react";
 import {
   LogOut, ChevronLeft, ChevronDown, LayoutDashboard, Users, UserPlus,
   Wallet, Eye, Banknote, UserCog, UserCheck, RefreshCw, Calendar,
-  FileText, List, ArrowRightLeft, BellRing
+  FileText, List, ArrowRightLeft, QrCode, Landmark
 } from "lucide-react";
 import logoImg from "../../assets/logo.png";
 
 const adminNav = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { id: "payment-requests", label: "Payment Requests", icon: BellRing },
+];
+
+const paymentNav = [
+  { id: "upi-notifications", label: "UPI Notifications", icon: QrCode, key: "upi" },
+  { id: "bank-notifications", label: "Bank Transfer Notifications", icon: Landmark, key: "bank" },
 ];
 
 const consumerChildren = [
@@ -38,6 +42,7 @@ const userChildren = [
 ];
 
 export default function AdminSidebar({ 
+  counts,
   active, 
   setActive, 
   admin, 
@@ -114,6 +119,25 @@ export default function AdminSidebar({
             {!collapsed && <span className="flex-1">{label}</span>}
             {active === id && !collapsed && (
               <span className="w-1.5 h-1.5 rounded-full bg-blue-400 shadow-[0_0_6px_#2979ff] flex-shrink-0" />
+            )}
+          </button>
+        ))}
+
+        {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-slate-600 px-3 pb-2 mt-4">PAYMENT REQUESTS</p>}
+        {paymentNav.map(({ id, label, icon: Icon, key }) => (
+          <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
+            title={label} aria-label={label + ", " + counts[key] + " pending"}
+            aria-current={active === id ? "page" : undefined}
+            className={`relative flex shrink-0 items-center gap-2.5 px-3 py-2.5 rounded-xl text-[13px] font-medium transition-all w-full text-left
+              ${active === id ? "bg-blue-500/14 text-blue-300 ring-1 ring-inset ring-blue-500/20" : "text-slate-400 hover:bg-blue-500/8 hover:text-white"}`}>
+            <Icon size={18} className="shrink-0" />
+            {!collapsed && <span className="flex-1 leading-tight">{label}</span>}
+            {(!collapsed || counts[key] > 0) && (
+              <span className={`shrink-0 rounded-full px-1.5 text-center min-w-5 text-[11px] font-bold tabular-nums leading-5
+                ${collapsed ? "absolute -top-0.5 right-0" : ""}
+                ${counts[key] ? "bg-sky-400 text-slate-950" : "bg-slate-800 text-slate-400"}`}>
+                {counts[key]}
+              </span>
             )}
           </button>
         ))}

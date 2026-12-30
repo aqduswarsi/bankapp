@@ -79,8 +79,7 @@ function Request({ item, now, decide, disabled }) {
   );
 }
 
-export default function PaymentRequests({ token, page }) {
-  const [tab, setTab] = useState(null);
+export default function PaymentRequests({ token, page, onCounts, navigate }) {
   const [queue, setQueue] = useState({ pending: [], recent: [] });
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -153,16 +152,24 @@ export default function PaymentRequests({ token, page }) {
   }, [token, revision, busy]);
 
   const banks = queue.bankPending || [];
-  const count = queue.pending.length + banks.length;
-  const bank = (!page && (!banks.length || !queue.pending.length))
-    ? !!banks.length : (tab ?? (!queue.pending.length && !!banks.length));
+  const bank = page === "bank";
   const pending = bank ? banks : queue.pending;
+  const other = bank ? queue.pending : banks;
+  const count = page ? pending.length : queue.pending.length + banks.length;
   const recent = bank ? queue.bankRecent || [] : queue.recent;
+  const groups = [
+    { id: "upi", label: "UPI Notifications", rows: queue.pending },
+    { id: "bank", label: "Bank Transfer Notifications", rows: banks },
+  ];
   useEffect(() => {
-    if (!count) return;
+    onCounts({ upi: queue.pending.length, bank: banks.length });
+  }, [onCounts, queue.pending.length, banks.length]);
+
+  useEffect(() => {
+    if (!queue.pending.length) return;
     const timer = setInterval(() => setNow(Date.now() + offset.current), 300);
     return () => clearInterval(timer);
-  }, [count]);
+  }, [queue.pending.length]);
 
   useEffect(() => {
     if (!notice) return;
@@ -206,20 +213,27 @@ export default function PaymentRequests({ token, page }) {
         <h2 className="text-lg font-semibold">Pending requests · {count}</h2>
       </div>}
       {(page || count > 0) && !sound && <p className="text-xs px-3 text-slate-300">Tap anywhere on the dashboard to enable sound.</p>}
-      <div className="flex gap-2 px-2">
-        {["UPI notifications", "Bank transfer notifications"].map((label, i) =>
-          <button key={label} aria-pressed={bank === !!i} onClick={() => setTab(!!i)}
-            className={`rounded-xl px-3 py-2 text-sm font-semibold ${bank === !!i ? "bg-sky-400 text-slate-950" : "bg-slate-800 text-slate-200"}`}>
-            {label} · {i ? banks.length : queue.pending.length}
-          </button>)}
-      </div>
+      {page && other.length > 0 && (
+        <div role="status" className="fixed bottom-4 right-4 z-30">
+          <button onClick={() => { navigate(bank ? "upi-notifications" : "bank-notifications"); window.scrollTo(0, 0); }}
+            className="flex items-center gap-2 rounded-xl border border-sky-400/40 bg-[#101a30] px-4 py-3 text-sm font-semibold text-sky-200 shadow-xl">
+            <BellRing size={17} className="text-amber-300" />
+            {bank ? "UPI Notifications" : "Bank Transfer Notifications"} · {other.length} →
+          </button>
+        </div>
+      )}
       {error && <p role="alert" className="p-3 text-rose-300">{error}</p>}
       <style>{'@keyframes glbPulse{50%{box-shadow:inset 0 0 0 4px #fbbf24}} @media(prefers-reduced-motion:no-preference){.glb-pulse{animation:glbPulse .65s ease-in-out 4}}'}</style>
-      <div className={page ? "grid grid-cols-1 xl:grid-cols-2 gap-4" : "space-y-3"}>
-        {pending.map(item => <div key={item._id} className="glb-pulse rounded-2xl p-1">
-          <Request item={item} now={now} decide={decide} disabled={busy || !!error} />
-        </div>)}
-      </div>
+      {groups.map(({ id, label, rows }) => rows.length > 0 && (!page || page === id) && (
+        <div key={id}>
+          {!page && <h3 className="px-3 pt-3 text-sm font-semibold text-sky-200">{label} · {rows.length}</h3>}
+          <div className={page ? "grid grid-cols-1 xl:grid-cols-2 gap-4" : "space-y-3"}>
+            {rows.map(item => <div key={item._id} className="glb-pulse rounded-2xl p-1">
+              <Request item={item} now={now} decide={decide} disabled={busy || !!error} />
+            </div>)}
+          </div>
+        </div>
+      ))}
       {page && <>
         {!pending.length && !error && <p className="text-slate-400 px-3">Waiting for new payments…</p>}
         <h2 className="font-semibold text-lg">Recent decisions</h2>
