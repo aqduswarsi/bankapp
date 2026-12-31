@@ -111,18 +111,18 @@ export default function ViewAccountsPage() {
 
   const Field = ({ icon: Icon, label, value }) => (
     <div className="flex items-start gap-2.5">
-      <Icon size={13} className="text-blue-400 mt-0.5 flex-shrink-0" />
+      <Icon size={13} className="text-cyan-300 mt-0.5 flex-shrink-0" />
       <div className="min-w-0">
-        <p className="text-[10px] text-slate-500 uppercase tracking-wide">{label}</p>
+        <p className="text-[10px] text-slate-400 uppercase tracking-wide">{label}</p>
         <p className="text-sm text-white font-medium truncate">{value || "—"}</p>
       </div>
     </div>
   );
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600/20 to-emerald-500/10 border border-emerald-500/20 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/15 rounded-[18px] p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <Wallet size={28} className="text-emerald-400" />
           <h2 className="font-bold text-white text-xl">Savings Accounts List</h2>
@@ -130,18 +130,18 @@ export default function ViewAccountsPage() {
         <p className="text-sm text-slate-400 mt-1.5">All opened savings accounts details</p>
       </div>
 
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
         {/* Toolbar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-blue-500/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 border-b border-cyan-300/10">
           <h3 className="font-bold text-white text-lg">Total Accounts: {filtered.length}</h3>
           <div className="relative w-full sm:w-72">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input
               type="text"
               placeholder="Search by Account No, Member ID, Name or Phone..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full bg-white/5 border border-blue-500/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all"
+              className="w-full bg-white/5 border border-cyan-300/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
             />
           </div>
         </div>
@@ -149,42 +149,42 @@ export default function ViewAccountsPage() {
         {/* Table */}
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="py-12 text-center text-slate-500 text-sm">Loading...</div>
+            <div className="py-12 text-center text-slate-400 text-sm">Loading...</div>
           ) : error ? (
             <div className="py-12 text-center text-red-400 text-sm">{error}</div>
           ) : (
             <table className="w-full text-sm min-w-[950px]">
               <thead>
-                <tr className="border-b border-blue-500/8">
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">#</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Account No</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Member ID</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Account Holder</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Phone</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Branch</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Amount</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Status</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Open Date</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-600 tracking-wider">Action</th>
+                <tr className="border-b border-cyan-300/10">
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">#</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Account No</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Member ID</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Account Holder</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Phone</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Branch</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Amount</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Status</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Open Date</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-bold text-slate-400 tracking-wider">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-blue-500/5">
+              <tbody className="divide-y divide-cyan-300/5">
                 {filtered.map((a, i) => (
                   <tr key={a._id || i} className="hover:bg-white/2 transition-colors">
-                    <td className="px-5 py-3.5 text-slate-500 text-xs">{i + 1}</td>
-                    <td className="px-5 py-3.5 font-mono text-[11px] text-blue-400">{a.saving_number}</td>
+                    <td className="px-5 py-3.5 text-slate-400 text-xs">{i + 1}</td>
+                    <td className="px-5 py-3.5 font-mono text-[11px] text-cyan-300">{a.saving_number}</td>
                     <td className="px-5 py-3.5 font-mono text-[11px] text-slate-400">{a.membership_id}</td>
                     <td className="px-5 py-3.5 text-white font-medium capitalize">{a.account_holder}</td>
                     <td className="px-5 py-3.5 text-slate-400 text-xs font-mono">{a.phone}</td>
                     <td className="px-5 py-3.5 text-slate-400 text-xs">{a.branch}</td>
                     <td className="px-5 py-3.5 text-emerald-400 text-xs font-semibold">₹{a.initital_d}</td>
                     <td className="px-5 py-3.5">{getStatusBadge()}</td>
-                    <td className="px-5 py-3.5 text-slate-500 text-xs">{a.opening_date}</td>
+                    <td className="px-5 py-3.5 text-slate-400 text-xs">{a.opening_date}</td>
                     <td className="px-5 py-3.5">
                       <div className="flex items-center gap-1">
                         <button 
                           onClick={() => openDetailModal(a)}
-                          className="p-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 transition-all"
+                          className="p-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-300 transition-all"
                           title="View Details"
                         >
                           <Eye size={14} />
@@ -219,7 +219,7 @@ export default function ViewAccountsPage() {
             </table>
           )}
           {!loading && !error && filtered.length === 0 && (
-            <div className="py-16 flex flex-col items-center gap-2 text-slate-600">
+            <div className="py-16 flex flex-col items-center gap-2 text-slate-400">
               <FileText size={32} className="text-slate-700" />
               <p>No Savings Accounts Found</p>
             </div>
@@ -240,8 +240,8 @@ export default function ViewAccountsPage() {
 
       {/* ── DELETE CONFIRM MODAL ── */}
       {showDeleteModal && accountToDelete && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-red-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-red-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center">
                 <AlertCircle size={28} className="text-red-400" />
@@ -255,7 +255,7 @@ export default function ViewAccountsPage() {
             <p className="text-sm text-slate-300 mb-6">
               Are you sure you want to delete account for <span className="text-white font-semibold">{accountToDelete.account_holder}</span>?
               <br />
-              <span className="text-xs text-slate-500">Account Number: #{accountToDelete.saving_number}</span>
+              <span className="text-xs text-slate-400">Account Number: #{accountToDelete.saving_number}</span>
             </p>
 
             <div className="flex gap-3">
@@ -279,8 +279,8 @@ export default function ViewAccountsPage() {
 
       {/* ── DETAIL MODAL ── */}
       {showDetailModal && selectedAccount && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-blue-500/20 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-cyan-300/20 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
             <button
               onClick={closeDetailModal}
               className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors text-xl z-10"
@@ -289,8 +289,8 @@ export default function ViewAccountsPage() {
             </button>
 
             {/* Header */}
-            <div className="flex items-center gap-4 mb-6 pb-4 border-b border-blue-500/10">
-              <div className="w-16 h-16 rounded-full bg-gradient-brand flex items-center justify-center font-bold text-xl text-white flex-shrink-0">
+            <div className="flex items-center gap-4 mb-6 pb-4 border-b border-cyan-300/10">
+              <div className="w-16 h-16 rounded-full fin-ocean flex items-center justify-center font-bold text-xl text-white flex-shrink-0">
                 {selectedAccount.account_holder?.[0]?.toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
@@ -335,10 +335,10 @@ export default function ViewAccountsPage() {
             </div>
 
             {/* Close Button */}
-            <div className="mt-6 pt-4 border-t border-blue-500/10">
+            <div className="mt-6 pt-4 border-t border-cyan-300/10">
               <button
                 onClick={closeDetailModal}
-                className="w-full py-2.5 bg-gradient-brand text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all shadow-blue"
+                className="w-full py-2.5 fin-ocean text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all"
               >
                 Close
               </button>

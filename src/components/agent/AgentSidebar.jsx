@@ -1,3 +1,4 @@
+import { brandName, brandFirst, brandLast } from '../../brand';
 import {
   LogOut, ChevronLeft, LayoutDashboard, Wallet, RefreshCw, UserCog
 } from "lucide-react";
@@ -21,13 +22,13 @@ export default function AgentSidebar({
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-emerald-500/10 min-h-[72px] relative group">
         {collapsed ? (
-          <img src={logoImg} alt="GLB Pay" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
+          <img src={logoImg} alt={brandName} className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
         ) : (
           <div className="flex items-center gap-2.5">
-            <img src={logoImg} alt="GLB Pay" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
+            <img src={logoImg} alt={brandName} className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
             <div className="overflow-hidden">
-              <p className="font-display font-extrabold text-white text-[18px] leading-none whitespace-nowrap">
-                GLB <span className="text-emerald-400">Pay</span>
+              <p className="font-display font-extrabold text-white text-[16px] leading-none whitespace-nowrap">
+                {brandFirst} <span className="text-emerald-400">{brandLast}</span>
               </p>
               <p className="text-[8px] font-bold tracking-[2px] text-slate-600 mt-0.5">AGENT PANEL</p>
             </div>

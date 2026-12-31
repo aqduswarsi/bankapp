@@ -77,24 +77,24 @@ export default function AccountStatement() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-64">
-        <div className="w-8 h-8 border-4 border-blue-400 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-4 border-teal-300 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600/20 to-blue-500/10 border border-blue-500/20 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/15 rounded-[18px] p-5 sm:p-6">
         <div className="flex items-center gap-3 flex-wrap">
           <button
             onClick={goBack}
-            className="p-2 rounded-xl bg-white/5 border border-blue-500/20 hover:bg-white/10 transition-all"
+            className="p-2 rounded-xl bg-white/5 border border-cyan-300/20 hover:bg-white/10 transition-all"
           >
-            <ArrowLeft size={18} className="text-blue-400" />
+            <ArrowLeft size={18} className="text-cyan-300" />
           </button>
-          <div className="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
-            <FileText size={20} className="text-blue-400" />
+          <div className="w-11 h-11 rounded-xl bg-cyan-400/20 border border-cyan-300/30 flex items-center justify-center">
+            <FileText size={20} className="text-cyan-300" />
           </div>
           <div>
             <h2 className="font-bold text-white text-xl">Account Statement</h2>
@@ -107,46 +107,46 @@ export default function AccountStatement() {
 
       {/* Account Info + Summary */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Account Number</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Account Number</p>
           <p className="text-lg font-bold text-white">#{account?.number}</p>
         </div>
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Holder Name</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Holder Name</p>
           <p className="text-lg font-bold text-white">{account?.holder}</p>
         </div>
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Branch</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Branch</p>
           <p className="text-lg font-bold text-white">{account?.branch}</p>
         </div>
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Closing Balance</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Closing Balance</p>
           <p className="text-lg font-bold text-emerald-400">{formatCurrency(summary.closing)}</p>
         </div>
       </div>
 
       {/* Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
-        <div className="bg-[#06120a] border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Opening Balance</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Opening Balance</p>
           <p className="text-lg font-bold text-white">{formatCurrency(summary.opening)}</p>
         </div>
-        <div className="bg-[#06120a] border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Total Credits</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Total Credits</p>
           <p className="text-lg font-bold text-emerald-400">{formatCurrency(summary.credits)}</p>
         </div>
-        <div className="bg-[#06120a] border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Total Debits</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Total Debits</p>
           <p className="text-lg font-bold text-red-400">{formatCurrency(summary.debits)}</p>
         </div>
-        <div className="bg-[#06120a] border border-blue-500/10 rounded-[18px] p-4">
-          <p className="text-xs text-slate-500">Total Transactions</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
+          <p className="text-xs text-slate-400">Total Transactions</p>
           <p className="text-lg font-bold text-white">{transactions.length}</p>
         </div>
       </div>
 
       {/* Filters + Search */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="flex flex-wrap gap-2">
             {filters.map((f) => (
@@ -155,8 +155,8 @@ export default function AccountStatement() {
                 onClick={() => setFilter(f.value)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium transition-all ${
                   filter === f.value
-                    ? 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
-                    : 'bg-white/5 text-slate-400 border border-blue-500/10 hover:bg-white/10'
+                    ? 'bg-cyan-400/20 text-cyan-300 border border-cyan-300/30'
+                    : 'bg-white/5 text-slate-400 border border-cyan-300/10 hover:bg-white/10'
                 }`}
               >
                 <Calendar size={14} className="inline mr-1.5" />
@@ -165,11 +165,11 @@ export default function AccountStatement() {
             ))}
           </div>
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               placeholder="Search by particulars or ref no..."
-              className="w-full bg-white/5 border border-blue-500/15 rounded-xl py-2 pl-9 pr-4 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400"
+              className="w-full bg-white/5 border border-cyan-300/15 rounded-xl py-2 pl-9 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -184,32 +184,32 @@ export default function AccountStatement() {
       </div>
 
       {/* Transactions Table */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-blue-500/10">
-                <th className="text-left px-4 py-3 text-xs text-slate-500 font-semibold uppercase">#</th>
-                <th className="text-left px-4 py-3 text-xs text-slate-500 font-semibold uppercase">Date</th>
-                <th className="text-left px-4 py-3 text-xs text-slate-500 font-semibold uppercase">Particulars</th>
-                <th className="text-left px-4 py-3 text-xs text-slate-500 font-semibold uppercase">Ref No</th>
-                <th className="text-right px-4 py-3 text-xs text-slate-500 font-semibold uppercase">Withdrawal</th>
-                <th className="text-right px-4 py-3 text-xs text-slate-500 font-semibold uppercase">Deposit</th>
-                <th className="text-right px-4 py-3 text-xs text-slate-500 font-semibold uppercase">Balance</th>
+              <tr className="border-b border-cyan-300/10">
+                <th className="text-left px-4 py-3 text-xs text-slate-400 font-semibold uppercase">#</th>
+                <th className="text-left px-4 py-3 text-xs text-slate-400 font-semibold uppercase">Date</th>
+                <th className="text-left px-4 py-3 text-xs text-slate-400 font-semibold uppercase">Particulars</th>
+                <th className="text-left px-4 py-3 text-xs text-slate-400 font-semibold uppercase">Ref No</th>
+                <th className="text-right px-4 py-3 text-xs text-slate-400 font-semibold uppercase">Withdrawal</th>
+                <th className="text-right px-4 py-3 text-xs text-slate-400 font-semibold uppercase">Deposit</th>
+                <th className="text-right px-4 py-3 text-xs text-slate-400 font-semibold uppercase">Balance</th>
               </tr>
             </thead>
             <tbody>
               {filteredTransactions.length === 0 ? (
                 <tr>
-                  <td colSpan="7" className="text-center py-8 text-slate-500">No transactions found</td>
+                  <td colSpan="7" className="text-center py-8 text-slate-400">No transactions found</td>
                 </tr>
               ) : (
                 filteredTransactions.map((t, i) => (
-                  <tr key={i} className="border-b border-blue-500/5 hover:bg-white/3 transition-all">
-                    <td className="px-4 py-3 text-slate-500 text-xs">{i + 1}</td>
+                  <tr key={i} className="border-b border-cyan-300/5 hover:bg-white/3 transition-all">
+                    <td className="px-4 py-3 text-slate-400 text-xs">{i + 1}</td>
                     <td className="px-4 py-3 text-slate-300">{formatDate(t.date)}</td>
                     <td className="px-4 py-3 text-white">{t.particulars}</td>
-                    <td className="px-4 py-3 text-slate-500 text-xs font-mono">{t.ref}</td>
+                    <td className="px-4 py-3 text-slate-400 text-xs font-mono">{t.ref}</td>
                     <td className="px-4 py-3 text-right text-red-400">{t.withdrawal > 0 ? formatCurrency(t.withdrawal) : '—'}</td>
                     <td className="px-4 py-3 text-right text-emerald-400">{t.deposit > 0 ? formatCurrency(t.deposit) : '—'}</td>
                     <td className="px-4 py-3 text-right text-white font-semibold">{formatCurrency(t.balance)}</td>

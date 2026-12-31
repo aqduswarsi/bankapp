@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import { useState } from "react";
 import {
   Eye, EyeOff, Shield, ArrowLeft, Lock,
@@ -115,18 +116,18 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#04080f] text-white flex flex-col overflow-hidden">
-      <div className="fixed -top-20 -left-16 w-[500px] h-[500px] rounded-full bg-blue-700/10 blur-[130px] pointer-events-none" />
+    <div className="fin-admin min-h-screen bg-[#04080f] text-white flex flex-col overflow-hidden">
+      <div className="fixed -top-20 -left-16 w-[500px] h-[500px] rounded-full bg-[#0078AF]/20 blur-[130px] pointer-events-none" />
       <div className="fixed bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
 
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#04080f]/90 backdrop-blur-xl border-b border-blue-500/10">
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#04080f]/90 backdrop-blur-xl border-b border-cyan-300/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-[70px] flex items-center justify-between gap-4">
           <button onClick={onBack}
             className="flex items-center gap-2 text-sm font-semibold text-slate-400 hover:text-white hover:bg-white/5 px-3 py-2 rounded-xl transition-all flex-shrink-0">
             <ArrowLeft size={16} /> <span className="hidden sm:inline">Back to Home</span>
           </button>
           <Logo />
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-500/8 border border-blue-500/20 text-blue-400 text-[10px] sm:text-xs font-bold tracking-wide flex-shrink-0">
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-teal-300/[0.08] border border-cyan-300/20 text-cyan-300 text-[10px] sm:text-xs font-bold tracking-wide flex-shrink-0">
             <Shield size={11} /> <span className="hidden sm:inline">SECURE</span>
           </div>
         </div>
@@ -136,11 +137,11 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
         <div className="w-full max-w-5xl flex items-center gap-12 lg:gap-16">
 
           <div className="hidden lg:flex flex-1 flex-col max-w-[440px]">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/25 text-blue-300 text-xs font-semibold tracking-wide mb-7 self-start">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-cyan-400/10 border border-cyan-300/25 text-teal-200 text-xs font-semibold tracking-wide mb-7 self-start">
               <Shield size={13} /> Secure 256-bit Encrypted Login
             </div>
             <h1 className="font-display text-5xl font-black leading-[1.15] mb-5">
-              Welcome to<br /><span className="gradient-text">GLB Pay</span><br />Net Banking
+              Welcome to<br /><span className="gradient-text">{brandName}</span><br />Net Banking
             </h1>
             <p className="text-slate-400 text-base leading-relaxed mb-8">
               Access your accounts, transfer funds, pay bills, and manage your finances securely from anywhere.
@@ -153,29 +154,29 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
                 { icon: CheckCircle, text: "OTP verification for all transactions" },
               ].map(({ icon: Icon, text }) => (
                 <div key={text} className="flex items-center gap-3 text-sm text-slate-400">
-                  <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center flex-shrink-0">
-                    <Icon size={15} className="text-blue-400" />
+                  <div className="w-8 h-8 rounded-lg bg-cyan-400/10 border border-cyan-300/20 flex items-center justify-center flex-shrink-0">
+                    <Icon size={15} className="text-cyan-300" />
                   </div>
                   {text}
                 </div>
               ))}
             </div>
-            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-blue-500/15 text-xs text-slate-500">
-              <Shield size={13} className="text-blue-400" />
+            <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-cyan-300/15 text-xs text-slate-400">
+              <Shield size={13} className="text-cyan-300" />
               Regulated by Reserve Bank of India • DICGC Insured
             </div>
           </div>
 
-          <div className="w-full max-w-[420px] mx-auto lg:mx-0 bg-gradient-card border border-blue-500/20 rounded-[24px] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
+          <div className="w-full max-w-[420px] mx-auto lg:mx-0 fin-surface border border-cyan-300/20 rounded-[24px] overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.7)]">
 
-            <div className="bg-gradient-to-b from-blue-900/20 to-transparent border-b border-blue-500/10 px-8 py-6 text-center">
+            <div className="bg-gradient-to-b from-teal-400/10 to-transparent border-b border-cyan-300/10 px-8 py-6 text-center">
               <div className="relative inline-flex items-center justify-center mb-3">
-                <div className="w-14 h-14 rounded-full bg-gradient-brand flex items-center justify-center mx-auto shadow-blue animate-glow">
+                <div className="w-14 h-14 rounded-full fin-ocean flex items-center justify-center mx-auto fin-lift">
                   <Lock size={24} className="text-white" />
                 </div>
               </div>
               <h2 className="font-display text-xl font-extrabold text-white">Secure Login</h2>
-              <p className="text-xs text-slate-500 mt-1">Net Banking Portal</p>
+              <p className="text-xs text-slate-400 mt-1">Net Banking Portal</p>
             </div>
 
             <div className="px-7 pb-7">
@@ -191,17 +192,17 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
                     PHONE NUMBER / USERNAME <span className="text-red-400">*</span>
                   </label>
                   <div className="relative">
-                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     <input 
                       type="text" 
-                      className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all" 
+                      className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-3 pl-10 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
                       placeholder="Enter Phone or Username"
                       value={identifier} 
                       onChange={(e) => setIdentifier(e.target.value)}
                       autoFocus 
                     />
                   </div>
-                  <p className="text-[11px] text-slate-600">For Member: Mobile Number | For Admin: Username</p>
+                  <p className="text-[11px] text-slate-400">For Member: Mobile Number | For Admin: Username</p>
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -209,10 +210,10 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
                     PASSWORD <span className="text-red-400">*</span>
                   </label>
                   <div className="relative">
-                    <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+                    <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                     <input 
                       type={showPassword ? "text" : "password"} 
-                      className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-3 pl-10 pr-10 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all"
+                      className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-3 pl-10 pr-10 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
                       placeholder="Enter your password" 
                       value={password}
                       onChange={(e) => setPassword(e.target.value)} 
@@ -220,7 +221,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
                     <button 
                       type="button" 
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition-colors"
                     >
                       {showPassword ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
@@ -230,7 +231,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
                 <button 
                   type="submit" 
                   disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-1"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 fin-ocean text-white font-bold rounded-xl fin-lift hover:-translate-y-0.5 hover:shadow-xl transition-all disabled:opacity-60 disabled:cursor-not-allowed mt-1"
                 >
                   {loading ? (
                     <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Verifying...</>
@@ -240,7 +241,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
                 </button>
 
                 <div className="text-center text-xs">
-                  <a href="#" className="text-blue-400 hover:underline font-medium">Forgot your password? Reset it here</a>
+                  <a href="#" className="text-cyan-300 hover:underline font-medium">Forgot your password? Reset it here</a>
                 </div>
               </form>
 
@@ -249,7 +250,7 @@ export default function LoginPage({ onLogin, onAdminLogin, onBack }) {
               </div>
             </div>
 
-            <div className="flex items-center justify-center gap-2 py-3.5 bg-black/20 border-t border-blue-500/10 text-xs text-slate-600">
+            <div className="flex items-center justify-center gap-2 py-3.5 bg-black/20 border-t border-cyan-300/10 text-xs text-slate-400">
               <Lock size={11} /> Session protected by 256-bit SSL encryption
             </div>
           </div>

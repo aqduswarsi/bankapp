@@ -1,0 +1,62 @@
+/* The printable statement lives outside this workspace. */
+.fin-workspace {
+  color-scheme: dark;
+  --field: rgb(2 19 29 / 68%);
+  --line: rgb(112 215 225 / 16%);
+}
+.fin-workspace main:has(.fixed.inset-0) { z-index: 60; }
+.fin-workspace main .fin-surface:first-child:has(h2) {
+  background-image:
+    radial-gradient(ellipse at 90% 0%, #02dbbb24, transparent 63%),
+    linear-gradient(115deg, #157ab82b, transparent 62%);
+  border-color: var(--edge);
+}
+.fin-workspace :is(h2, h3) { font-family: Outfit, Inter, sans-serif; }
+.fin-workspace :is(input:not([type=checkbox],[type=radio],[type=file],[type=hidden]), select, textarea) {
+  min-width: 0;
+  max-width: 100%;
+  color: #ebfaff;
+  background-color: var(--field);
+  box-shadow: inset 0 2px 5px #00101866, 0 1px 0 #c1feff0f;
+}
+.fin-workspace :is(input, textarea)::placeholder { color: #8fa9bb; }
+.fin-workspace :is(input, textarea, select):focus-visible {
+  outline: 2px solid #2de3cd52;
+  outline-offset: 1px;
+  border-color: #42dccc;
+}
+.fin-workspace :is(input[type=checkbox], input[type=radio]) { accent-color: #10d4bb; }
+.fin-workspace select option { background: #0b222e; color: #ebfaff; }
+.fin-workspace :is(input, select, textarea, button):disabled { cursor: not-allowed; }
+.fin-workspace table { font-variant-numeric: tabular-nums; }
+.fin-workspace thead { background: linear-gradient(100deg,#0c3547b3,#0d383b99); }
+.fin-workspace th { color: #b1e2ed; font-weight: 600; }
+.fin-workspace tbody tr { border-color: var(--line); transition: background-color .18s; }
+.fin-workspace tbody tr:hover { background-color: #26d8ca0f; }
+.fin-workspace .overflow-x-auto { scrollbar-color: #29898e #09171f; scrollbar-width: thin; }
+.fin-workspace .fin-dialog, .fin-workspace.fin-dialog {
+  background: radial-gradient(ellipse at top right,#00c6a91a,transparent 55%),
+    linear-gradient(130deg,#0d2634f2,#06121cf5);
+  backdrop-filter: blur(26px) saturate(145%);
+  box-shadow: var(--bevel), 0 24px 72px #0008;
+}
+.fin-workspace .fixed.inset-0 > .fin-dialog, .fin-workspace.fin-dialog {
+  max-height: 90dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.fin-workspace .fin-dialog :is(dd, p) { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .fin-workspace .fin-enter { animation: finAppear .22s ease-out; }
+  @keyframes finAppear { from { opacity: 0; } }
+}
+@media (max-width: 640px) {
+  .fin-workspace main .fin-surface { min-width: 0; }
+  .fin-workspace .fin-dialog { overflow-wrap: anywhere; }
+  .fin-workspace main :is(h2, h3) { line-height: 1.3; }
+}
+.fin-workspace aside nav > button { flex-shrink: 0; }
+@media (max-width: 639px) {
+  .fin-steps { margin-inline: -12px; padding-top: 4px; }
+  .fin-steps span { font-size: clamp(10px, 2.9vw, 12px); }
+}

@@ -237,13 +237,13 @@ export default function AddConsumerPage() {
   };
 
   // ── Input class ──────────────────────────────────
-  const inputCls = "w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all";
+  const inputCls = "w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all";
   const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
       {/* Header */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-5 sm:p-6">
         <h2 className="font-bold text-white text-lg mb-2">Add New Consumer</h2>
         <p className="text-sm text-slate-400">
           Register a new consumer with complete personal, address, and bank details.
@@ -251,22 +251,22 @@ export default function AddConsumerPage() {
       </div>
 
       {/* Steps Card */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-5 sm:p-6">
 
         {/* Step Indicators */}
-        <div className="flex items-center gap-2 sm:gap-4 mb-6 overflow-x-auto pb-2">
+        <div className="fin-steps grid grid-cols-5 sm:flex sm:items-center sm:gap-4 mb-6 overflow-x-auto pb-2">
           {stepLabels.map((label, i) => (
-            <div key={i} className="flex items-center gap-2 flex-shrink-0">
-              <button onClick={() => setStep(i + 1)}
+            <div key={i} className="flex flex-col sm:flex-row items-center gap-2 flex-shrink-0">
+              <button aria-label={label} aria-current={step === i + 1 ? "step" : undefined} onClick={() => setStep(i + 1)}
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
-                  step === i + 1 ? "bg-gradient-brand text-white shadow-blue"
+                  step === i + 1 ? "fin-ocean text-white"
                   : step > i + 1 ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/30"
-                  : "bg-white/5 text-slate-500 border border-blue-500/10"
+                  : "bg-white/5 text-slate-400 border border-cyan-300/10"
                 }`}>
                 {step > i + 1 ? <Check size={14} /> : i + 1}
               </button>
-              <span className={`text-xs font-medium ${step === i + 1 ? "text-white" : "text-slate-500"}`}>{label}</span>
-              {i < 4 && <div className={`w-6 h-px ${step > i + 1 ? "bg-emerald-500/30" : "bg-blue-500/10"}`} />}
+              <span className={`text-xs font-medium ${step === i + 1 ? "text-white" : "text-slate-400"}`}>{label}</span>
+              {i < 4 && <div className={`hidden sm:block w-6 h-px ${step > i + 1 ? "bg-emerald-500/30" : "bg-cyan-400/10"}`} />}
             </div>
           ))}
         </div>
@@ -275,25 +275,25 @@ export default function AddConsumerPage() {
         {step === 1 && (
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <UserCircle size={20} className="text-blue-400" />
+              <UserCircle size={20} className="text-cyan-300" />
               <h3 className="font-semibold text-white text-base">Personal Information</h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">Basic details and photo of the consumer</p>
+            <p className="text-xs text-slate-400 mb-4">Basic details and photo of the consumer</p>
 
             {/* Photo Upload */}
-            <div className="border-2 border-dashed border-blue-500/20 rounded-xl p-6 text-center hover:border-blue-400/40 transition-all">
+            <div className="border-2 border-dashed border-cyan-300/20 rounded-xl p-6 text-center hover:border-teal-300/40 transition-all">
               {photoPreview ? (
                 <img src={photoPreview} alt="preview" className="w-24 h-24 rounded-xl object-cover mx-auto mb-2" />
               ) : (
                 <>
-                  <Upload size={32} className="text-slate-500 mx-auto mb-2" />
+                  <Upload size={32} className="text-slate-400 mx-auto mb-2" />
                   <p className="text-sm text-slate-400">Click to Upload</p>
-                  <p className="text-xs text-slate-600 mt-1">Passport size, JPG/PNG, Max 2MB</p>
+                  <p className="text-xs text-slate-400 mt-1">Passport size, JPG/PNG, Max 2MB</p>
                 </>
               )}
               <input type="file" className="hidden" id="photo-upload" accept="image/*" onChange={handlePhotoChange} />
               <label htmlFor="photo-upload"
-                className="mt-3 inline-block px-4 py-2 bg-blue-500/10 border border-blue-500/20 rounded-lg text-xs text-blue-400 cursor-pointer hover:bg-blue-500/20 transition-all">
+                className="mt-3 inline-block px-4 py-2 bg-cyan-400/10 border border-cyan-300/20 rounded-lg text-xs text-cyan-300 cursor-pointer hover:bg-cyan-400/20 transition-all">
                 {photoPreview ? "Change Photo" : "Choose File"}
               </label>
             </div>
@@ -318,20 +318,20 @@ export default function AddConsumerPage() {
               <div>
                 <label className={labelCls}>Gender <span className="text-red-400">*</span></label>
                 <select value={gender} onChange={(e) => setGender(e.target.value)} className={inputCls}>
-                  <option value="" className="bg-[#08122a]">Select Gender</option>
-                  <option value="Male" className="bg-[#08122a]">Male</option>
-                  <option value="Female" className="bg-[#08122a]">Female</option>
-                  <option value="Other" className="bg-[#08122a]">Other</option>
+                  <option value="" className="bg-[#0b222e]">Select Gender</option>
+                  <option value="Male" className="bg-[#0b222e]">Male</option>
+                  <option value="Female" className="bg-[#0b222e]">Female</option>
+                  <option value="Other" className="bg-[#0b222e]">Other</option>
                 </select>
               </div>
               <div>
                 <label className={labelCls}>Marital Status <span className="text-red-400">*</span></label>
                 <select value={maritalStatus} onChange={(e) => setMaritalStatus(e.target.value)} className={inputCls}>
-                  <option value="" className="bg-[#08122a]">Select Status</option>
-                  <option value="Single" className="bg-[#08122a]">Single</option>
-                  <option value="Married" className="bg-[#08122a]">Married</option>
-                  <option value="Divorced" className="bg-[#08122a]">Divorced</option>
-                  <option value="Widowed" className="bg-[#08122a]">Widowed</option>
+                  <option value="" className="bg-[#0b222e]">Select Status</option>
+                  <option value="Single" className="bg-[#0b222e]">Single</option>
+                  <option value="Married" className="bg-[#0b222e]">Married</option>
+                  <option value="Divorced" className="bg-[#0b222e]">Divorced</option>
+                  <option value="Widowed" className="bg-[#0b222e]">Widowed</option>
                 </select>
               </div>
             </div>
@@ -342,58 +342,58 @@ export default function AddConsumerPage() {
         {step === 2 && (
           <div className="space-y-5">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/20 flex items-center justify-center">
-                <PhoneCall size={22} className="text-blue-400" />
+              <div className="w-12 h-12 rounded-2xl bg-cyan-400/15 border border-cyan-300/20 flex items-center justify-center">
+                <PhoneCall size={22} className="text-cyan-300" />
               </div>
               <div>
                 <h3 className="font-semibold text-white text-lg">Contact Information</h3>
-                <p className="text-xs text-slate-500">Contact details & identification information</p>
+                <p className="text-xs text-slate-400">Contact details & identification information</p>
               </div>
             </div>
-            <div className="border-t border-blue-500/10 pt-6">
+            <div className="border-t border-cyan-300/10 pt-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2">
-                    <Phone size={14} className="text-blue-400" /> Mobile Number <span className="text-red-400">*</span>
+                    <Phone size={14} className="text-cyan-300" /> Mobile Number <span className="text-red-400">*</span>
                   </label>
                   <input type="tel" maxLength={10} placeholder="Enter 10-digit mobile number" value={mobile} onChange={(e) => setMobile(e.target.value)} className={inputCls} />
                 </div>
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2">
-                    <Mail size={14} className="text-blue-400" /> Email Address
+                    <Mail size={14} className="text-cyan-300" /> Email Address
                   </label>
                   <input type="email" placeholder="Enter email address" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
                 </div>
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2">
-                    <CreditCard size={14} className="text-blue-400" /> Aadhaar Number <span className="text-red-400">*</span>
+                    <CreditCard size={14} className="text-cyan-300" /> Aadhaar Number <span className="text-red-400">*</span>
                   </label>
                   <input type="text" maxLength={12} placeholder="Enter 12-digit Aadhaar number" value={aadhaar} onChange={(e) => setAadhaar(e.target.value)} className={inputCls} />
                 </div>
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2">
-                    <FileText size={14} className="text-blue-400" /> PAN Number
+                    <FileText size={14} className="text-cyan-300" /> PAN Number
                   </label>
                   <input type="text" placeholder="Enter PAN Number" value={pan} onChange={(e) => setPan(e.target.value.toUpperCase())} className={inputCls} />
                 </div>
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2">
-                    <MapPin size={14} className="text-blue-400" /> Nationality <span className="text-red-400">*</span>
+                    <MapPin size={14} className="text-cyan-300" /> Nationality <span className="text-red-400">*</span>
                   </label>
                   <select value={nationality} onChange={(e) => handleNationalityChange(e.target.value)} className={inputCls}>
-                    <option value="Indian" className="bg-[#08122a]">🇮🇳 Indian</option>
-                    <option value="Nepali" className="bg-[#08122a]">🇳🇵 Nepali</option>
+                    <option value="Indian" className="bg-[#0b222e]">🇮🇳 Indian</option>
+                    <option value="Nepali" className="bg-[#0b222e]">🇳🇵 Nepali</option>
                   </select>
-                  <p className="text-[10px] text-slate-500 mt-2">
+                  <p className="text-[10px] text-slate-400 mt-2">
                     {nationality === "Indian" ? "Indian citizens can use PIN Code auto address." : "Nepali users will enter address manually."}
                   </p>
                 </div>
                 <div>
                   <label className="flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2">
-                    <Lock size={14} className="text-blue-400" /> Password <span className="text-red-400">*</span>
+                    <Lock size={14} className="text-cyan-300" /> Password <span className="text-red-400">*</span>
                   </label>
                   <input type="password" maxLength={6} placeholder="Enter 6-digit password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
-                  <p className="text-[10px  ] text-slate-500 mt-2">Minimum 6 characters required.</p>
+                  <p className="text-[10px  ] text-slate-400 mt-2">Minimum 6 characters required.</p>
                 </div>
               </div>
             </div>
@@ -404,23 +404,23 @@ export default function AddConsumerPage() {
         {step === 3 && (
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <MapPinHouse size={20} className="text-blue-400" />
+              <MapPinHouse size={20} className="text-cyan-300" />
               <h3 className="font-semibold text-white text-base">Address Information</h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">Current and permanent address details</p>
+            <p className="text-xs text-slate-400 mb-4">Current and permanent address details</p>
 
             <div className="space-y-4">
               <div>
                 <label className={labelCls}>Present Address <span className="text-red-400">*</span></label>
                 <textarea rows="3" placeholder="Enter complete present address" value={presentAddress}
                   onChange={(e) => setPresentAddress(e.target.value)}
-                  className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all resize-none" />
+                  className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all resize-none" />
               </div>
 
               <label className="flex items-center gap-2.5 cursor-pointer group">
                 <input type="checkbox" checked={sameAddress}
                   onChange={(e) => { setSameAddress(e.target.checked); if (e.target.checked) setPermanentAddress(presentAddress); }}
-                  className="w-4 h-4 rounded border border-blue-500/30 bg-white/5 accent-blue-500 cursor-pointer" />
+                  className="w-4 h-4 rounded border border-cyan-300/30 bg-white/5 accent-teal-400 cursor-pointer" />
                 <span className="text-xs text-slate-400 group-hover:text-slate-300 transition-colors">
                   Permanent address is same as present address
                 </span>
@@ -432,7 +432,7 @@ export default function AddConsumerPage() {
                   value={sameAddress ? presentAddress : permanentAddress}
                   disabled={sameAddress}
                   onChange={(e) => setPermanentAddress(e.target.value)}
-                  className={`w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all resize-none ${sameAddress ? "opacity-40 cursor-not-allowed" : ""}`} />
+                  className={`w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all resize-none ${sameAddress ? "opacity-40 cursor-not-allowed" : ""}`} />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -454,10 +454,10 @@ export default function AddConsumerPage() {
                   <div className="relative max-w-xs">
                     <input type="text" placeholder="Enter 6-digit pin code" maxLength="6"
                       value={pincode} onChange={handlePincodeChange}
-                      className={`w-full bg-white/5 border ${pincodeError ? "border-red-500/50" : "border-blue-500/15"} rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all pr-10`} />
+                      className={`w-full bg-white/5 border ${pincodeError ? "border-red-500/50" : "border-cyan-300/15"} rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all pr-10`} />
                     {pincodeLoading && (
                       <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                        <div className="w-4 h-4 border-2 border-blue-400 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-4 h-4 border-2 border-teal-300 border-t-transparent rounded-full animate-spin" />
                       </div>
                     )}
                     {!pincodeLoading && city && (
@@ -467,7 +467,7 @@ export default function AddConsumerPage() {
                     )}
                   </div>
                   {pincodeError && <p className="text-xs text-red-400 mt-1">{pincodeError}</p>}
-                  {!pincodeError && <p className="text-[10px] text-blue-400/60 mt-1">City & state will auto-fill on valid PIN</p>}
+                  {!pincodeError && <p className="text-[10px] text-cyan-300/60 mt-1">City & state will auto-fill on valid PIN</p>}
                 </div>
               ) : (
                 <div>
@@ -485,10 +485,10 @@ export default function AddConsumerPage() {
         {step === 4 && (
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <Building2 size={20} className="text-blue-400" />
+              <Building2 size={20} className="text-cyan-300" />
               <h3 className="font-semibold text-white text-base">Bank Details</h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">Bank account information for transactions</p>
+            <p className="text-xs text-slate-400 mb-4">Bank account information for transactions</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className={labelCls}>Bank Name <span className="text-red-400">*</span></label>
@@ -518,10 +518,10 @@ export default function AddConsumerPage() {
         {step === 5 && (
           <div className="space-y-4">
             <div className="flex items-center gap-2 mb-4">
-              <Share2 size={20} className="text-blue-400" />
+              <Share2 size={20} className="text-cyan-300" />
               <h3 className="font-semibold text-white text-base">Share Details</h3>
             </div>
-            <p className="text-xs text-slate-500 mb-4">Share allocation information</p>
+            <p className="text-xs text-slate-400 mb-4">Share allocation information</p>
 
             <div className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -542,17 +542,17 @@ export default function AddConsumerPage() {
               </div>
 
               {/* Membership Number Card */}
-              <div className="mt-2 rounded-2xl border border-blue-500/30 bg-blue-500/5 overflow-hidden">
-                <div className="flex items-center justify-center gap-2.5 py-3 border-b border-blue-500/20 bg-blue-500/8">
-                  <CreditCard size={16} className="text-blue-400" />
-                  <p className="text-xs font-extrabold tracking-[2px] text-blue-300 uppercase">Generated Membership Number</p>
+              <div className="mt-2 rounded-2xl border border-cyan-300/30 bg-cyan-400/5 overflow-hidden">
+                <div className="flex items-center justify-center gap-2.5 py-3 border-b border-cyan-300/20 bg-cyan-300/[0.08]">
+                  <CreditCard size={16} className="text-cyan-300" />
+                  <p className="text-xs font-extrabold tracking-[2px] text-teal-200 uppercase">Generated Membership Number</p>
                 </div>
                 <div className="px-5 py-5">
-                  <div className="bg-white/5 border border-blue-500/15 rounded-xl px-6 py-4 text-center min-h-[56px] flex items-center justify-center">
+                  <div className="bg-white/5 border border-cyan-300/15 rounded-xl px-6 py-4 text-center min-h-[56px] flex items-center justify-center">
                     {generatedNumber ? (
-                      <span className="font-mono font-bold text-lg text-blue-300 tracking-widest">{generatedNumber}</span>
+                      <span className="font-mono font-bold text-lg text-teal-200 tracking-widest">{generatedNumber}</span>
                     ) : (
-                      <span className="font-mono font-bold text-xl text-blue-400/50 tracking-[6px]">— — — — — — — —</span>
+                      <span className="font-mono font-bold text-xl text-cyan-300/50 tracking-[6px]">— — — — — — — —</span>
                     )}
                   </div>
                   <div className="flex items-center justify-center gap-3 mt-4">
@@ -561,7 +561,7 @@ export default function AddConsumerPage() {
                       <RefreshCw size={14} /> Generate Number
                     </button>
                     <button type="button" onClick={() => generatedNumber && navigator.clipboard.writeText(generatedNumber)}
-                      className="flex items-center gap-2 px-5 py-2.5 bg-blue-500 hover:bg-blue-400 text-white font-semibold text-sm rounded-xl transition-all">
+                      className="flex items-center gap-2 px-5 py-2.5 fin-ocean text-white font-semibold text-sm rounded-xl transition-all">
                       <Upload size={14} className="rotate-180" /> Copy Number
                     </button>
                   </div>
@@ -576,15 +576,15 @@ export default function AddConsumerPage() {
         )}
 
         {/* Navigation */}
-        <div className="flex items-center justify-between mt-6 pt-4 border-t border-blue-500/10">
+        <div className="flex items-center justify-between mt-6 pt-4 border-t border-cyan-300/10">
           <button onClick={() => setStep(Math.max(1, step - 1))} disabled={step === 1}
             className={`px-6 py-2.5 rounded-xl text-sm font-medium transition-all ${
-              step === 1 ? "bg-white/5 text-slate-500 cursor-not-allowed" : "bg-white/10 text-white hover:bg-white/20"
+              step === 1 ? "bg-white/5 text-slate-400 cursor-not-allowed" : "bg-white/10 text-white hover:bg-white/20"
             }`}>Previous</button>
           <button
             onClick={() => step === 5 ? handleSubmit() : setStep(Math.min(5, step + 1))}
             disabled={submitting}
-            className="px-6 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50">
+            className="px-6 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50">
             {step === 5 ? (submitting ? "Registering..." : "Register Consumer") : "Next"}
           </button>
         </div>
@@ -592,8 +592,8 @@ export default function AddConsumerPage() {
 
       {/* ── SUCCESS MODAL ── */}
       {showSuccessModal && successData && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-emerald-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-emerald-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             
             {/* Close Button */}
             <button
@@ -615,7 +615,7 @@ export default function AddConsumerPage() {
             </div>
 
             {/* Membership Number - Highlight */}
-            <div className="bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
+            <div className="bg-gradient-to-r from-emerald-500/10 to-cyan-400/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
               <p className="text-xs text-slate-400 mb-1">Membership Number</p>
               <p className="font-mono text-2xl font-bold text-emerald-400 tracking-wider">
                 {successData.membership_no || successData.data?.membership_no || 'N/A'}
@@ -624,19 +624,19 @@ export default function AddConsumerPage() {
 
             {/* Consumer Details Summary */}
             <div className="space-y-2.5 mb-6">
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Name</span>
                 <span className="text-white font-medium">{successData.data?.name || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Phone</span>
                 <span className="text-white font-medium">{successData.data?.phone || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Email</span>
                 <span className="text-white font-medium">{successData.data?.email || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Shares</span>
                 <span className="text-white font-medium">{successData.data?.nos || 0} shares</span>
               </div>
@@ -652,7 +652,7 @@ export default function AddConsumerPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={resetForm}
-                className="flex-1 bg-gradient-brand text-white font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all shadow-blue text-sm"
+                className="flex-1 fin-ocean text-white font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all text-sm"
               >
                 Add Another Consumer
               </button>
@@ -660,7 +660,7 @@ export default function AddConsumerPage() {
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent('navigate', { detail: 'consumers' }));
                 }}
-                className="flex-1 bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all border border-blue-500/20 text-sm"
+                className="flex-1 bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all border border-cyan-300/20 text-sm"
               >
                 View All Consumers
               </button>

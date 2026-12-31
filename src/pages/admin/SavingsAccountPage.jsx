@@ -51,7 +51,7 @@ export default function SavingsAccountPage() {
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [successData, setSuccessData] = useState(null);
 
-  const inputCls = "w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all";
+  const inputCls = "w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all";
   const labelCls = "flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2";
   const sectionTitleCls = "flex items-center gap-2 text-lg font-bold text-emerald-400 mb-1";
 
@@ -155,9 +155,9 @@ export default function SavingsAccountPage() {
   };
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600/20 to-emerald-500/10 border border-emerald-500/20 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/15 rounded-[18px] p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <Wallet size={28} className="text-emerald-400" />
           <h2 className="font-bold text-white text-xl">Savings Account Opening</h2>
@@ -166,9 +166,9 @@ export default function SavingsAccountPage() {
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
           {/* Savings Account Details bar */}
-          <div className="flex items-center gap-2.5 px-5 sm:px-6 py-4 bg-white/3 border-b border-blue-500/10">
+          <div className="flex items-center gap-2.5 px-5 sm:px-6 py-4 bg-white/3 border-b border-cyan-300/10">
             <FileText size={18} className="text-white" />
             <h3 className="font-semibold text-white text-base">Savings Account Details</h3>
           </div>
@@ -205,20 +205,20 @@ export default function SavingsAccountPage() {
                 <div>
                   <label className={labelCls}><User size={14} className="text-emerald-400" /> Gender <span className="text-red-400">*</span></label>
                   <select value={gender} onChange={(e) => setGender(e.target.value)} className={inputCls} required>
-                    <option value="" className="bg-[#08122a]">Select Gender</option>
-                    <option value="Male" className="bg-[#08122a]">Male</option>
-                    <option value="Female" className="bg-[#08122a]">Female</option>
-                    <option value="Other" className="bg-[#08122a]">Other</option>
+                    <option value="" className="bg-[#0b222e]">Select Gender</option>
+                    <option value="Male" className="bg-[#0b222e]">Male</option>
+                    <option value="Female" className="bg-[#0b222e]">Female</option>
+                    <option value="Other" className="bg-[#0b222e]">Other</option>
                   </select>
                 </div>
                 <div>
                   <label className={labelCls}><Heart size={14} className="text-emerald-400" /> Marital Status <span className="text-red-400">*</span></label>
                   <select value={merital} onChange={(e) => setMerital(e.target.value)} className={inputCls} required>
-                    <option value="" className="bg-[#08122a]">Select Status</option>
-                    <option value="Single" className="bg-[#08122a]">Single</option>
-                    <option value="Married" className="bg-[#08122a]">Married</option>
-                    <option value="Divorced" className="bg-[#08122a]">Divorced</option>
-                    <option value="Widowed" className="bg-[#08122a]">Widowed</option>
+                    <option value="" className="bg-[#0b222e]">Select Status</option>
+                    <option value="Single" className="bg-[#0b222e]">Single</option>
+                    <option value="Married" className="bg-[#0b222e]">Married</option>
+                    <option value="Divorced" className="bg-[#0b222e]">Divorced</option>
+                    <option value="Widowed" className="bg-[#0b222e]">Widowed</option>
                   </select>
                 </div>
                 <div>
@@ -238,7 +238,7 @@ export default function SavingsAccountPage() {
                 <div>
                   <label className={labelCls}><Phone size={14} className="text-emerald-400" /> Mobile Number <span className="text-red-400">*</span></label>
                   <input type="tel" maxLength={10} placeholder="Enter 10-digit mobile number" value={phone} onChange={(e) => setPhone(e.target.value)} className={inputCls} required />
-                  <p className="text-[10px] text-slate-500 mt-1.5">10-digit mobile number</p>
+                  <p className="text-[10px] text-slate-400 mt-1.5">10-digit mobile number</p>
                 </div>
                 <div>
                   <label className={labelCls}><Mail size={14} className="text-emerald-400" /> Email Address <span className="text-red-400">*</span></label>
@@ -255,13 +255,13 @@ export default function SavingsAccountPage() {
                 <div>
                   <label className={labelCls}><MapPin size={14} className="text-emerald-400" /> Pincode <span className="text-red-400">*</span></label>
                   <input type="text" maxLength={6} placeholder="Enter pincode" value={pincode} onChange={(e) => setPincode(e.target.value)} className={inputCls} required />
-                  <p className="text-[10px] text-slate-500 mt-1.5">6-digit pincode</p>
+                  <p className="text-[10px] text-slate-400 mt-1.5">6-digit pincode</p>
                 </div>
               </div>
               <div>
                 <label className={labelCls}><Home size={14} className="text-emerald-400" /> Permanent Address <span className="text-red-400">*</span></label>
                 <textarea rows="3" placeholder="Enter complete permanent address" value={address} onChange={(e) => setAddress(e.target.value)}
-                  className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all resize-none" required />
+                  className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all resize-none" required />
               </div>
             </div>
 
@@ -275,12 +275,12 @@ export default function SavingsAccountPage() {
                 <div>
                   <label className={labelCls}><CreditCard size={14} className="text-emerald-400" /> Aadhar Number <span className="text-red-400">*</span></label>
                   <input type="text" maxLength={12} placeholder="Enter 12-digit Aadhar number" value={aadhar} onChange={(e) => setAadhar(e.target.value)} className={inputCls} required />
-                  <p className="text-[10px] text-slate-500 mt-1.5">12-digit Aadhar number</p>
+                  <p className="text-[10px] text-slate-400 mt-1.5">12-digit Aadhar number</p>
                 </div>
                 <div>
                   <label className={labelCls}><CreditCard size={14} className="text-emerald-400" /> PAN Number <span className="text-red-400">*</span></label>
                   <input type="text" placeholder="Enter PAN number" value={pan} onChange={(e) => setPan(e.target.value.toUpperCase())} className={inputCls} required />
-                  <p className="text-[10px] text-slate-500 mt-1.5">Format: ABCDE1234F</p>
+                  <p className="text-[10px] text-slate-400 mt-1.5">Format: ABCDE1234F</p>
                 </div>
                 <div>
                   <label className={labelCls}><IdCard size={14} className="text-emerald-400" /> Voter ID <span className="text-red-400">*</span></label>
@@ -299,7 +299,7 @@ export default function SavingsAccountPage() {
                 <div>
                   <label className={labelCls}><Banknote size={14} className="text-emerald-400" /> Initial Deposit (₹) <span className="text-red-400">*</span></label>
                   <input type="number" value={initital_d} onChange={(e) => setInitital_d(e.target.value)} className={inputCls} required />
-                  <p className="text-[10px] text-slate-500 mt-1.5">Minimum ₹1,000 required</p>
+                  <p className="text-[10px] text-slate-400 mt-1.5">Minimum ₹1,000 required</p>
                 </div>
                 <div>
                   <label className={labelCls}><Calculator size={14} className="text-emerald-400" /> Minimum Balance (₹) <span className="text-red-400">*</span></label>
@@ -368,16 +368,16 @@ export default function SavingsAccountPage() {
                   <h5 className="font-bold text-white text-base">Account Summary</h5>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-white/5 border border-blue-500/10 rounded-xl p-4 text-center">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Initial Deposit</p>
+                  <div className="bg-white/5 border border-cyan-300/10 rounded-xl p-4 text-center">
+                    <p className="text-[10px] text-slate-400 uppercase tracking-wide mb-1">Initial Deposit</p>
                     <p className="text-xl font-bold text-white">₹ {initital_d || 0}</p>
                   </div>
-                  <div className="bg-white/5 border border-blue-500/10 rounded-xl p-4 text-center">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Min. Balance</p>
+                  <div className="bg-white/5 border border-cyan-300/10 rounded-xl p-4 text-center">
+                    <p className="text-[10px] text-slate-400 uppercase tracking-wide mb-1">Min. Balance</p>
                     <p className="text-xl font-bold text-white">₹ {minimum_d || 0}</p>
                   </div>
-                  <div className="bg-white/5 border border-blue-500/10 rounded-xl p-4 text-center">
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Interest Rate</p>
+                  <div className="bg-white/5 border border-cyan-300/10 rounded-xl p-4 text-center">
+                    <p className="text-[10px] text-slate-400 uppercase tracking-wide mb-1">Interest Rate</p>
                     <p className="text-xl font-bold text-white">{interest || 0}%</p>
                   </div>
                 </div>
@@ -385,11 +385,11 @@ export default function SavingsAccountPage() {
             </div>
 
             {/* Submit */}
-            <div className="flex justify-end pt-4 border-t border-blue-500/10">
+            <div className="flex justify-end pt-4 border-t border-cyan-300/10">
               <button 
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50"
+                className="px-6 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50"
               >
                 {submitting ? "Opening Account..." : "Open Savings Account"}
               </button>
@@ -400,8 +400,8 @@ export default function SavingsAccountPage() {
 
       {/* ── SUCCESS MODAL ── */}
       {showSuccessModal && successData && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-emerald-500/20 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-emerald-500/20 rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
             
             {/* Close Button */}
             <button
@@ -423,7 +423,7 @@ export default function SavingsAccountPage() {
             </div>
 
             {/* Savings Number - Highlight */}
-            <div className="bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
+            <div className="bg-gradient-to-r from-emerald-500/10 to-cyan-400/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
               <p className="text-xs text-slate-400 mb-1">Savings Account Number</p>
               <p className="font-mono text-2xl font-bold text-emerald-400 tracking-wider">
                 {successData.saving_number || successData.data?.saving_number || 'N/A'}
@@ -432,31 +432,31 @@ export default function SavingsAccountPage() {
 
             {/* Account Details Summary */}
             <div className="space-y-2.5 mb-6">
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Account Holder</span>
                 <span className="text-white font-medium">{successData.data?.account_holder || successData.account_holder || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Membership ID</span>
                 <span className="text-white font-medium">{successData.data?.membership_id || successData.membership_id || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Branch</span>
                 <span className="text-white font-medium">{successData.data?.branch || successData.branch || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Phone</span>
                 <span className="text-white font-medium">{successData.data?.phone || successData.phone || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Email</span>
                 <span className="text-white font-medium">{successData.data?.email || successData.email || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Initial Deposit</span>
                 <span className="text-white font-medium">₹{successData.data?.initital_d || successData.initital_d || 'N/A'}</span>
               </div>
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Interest Rate</span>
                 <span className="text-white font-medium">{successData.data?.interest || successData.interest || 'N/A'}%</span>
               </div>
@@ -470,7 +470,7 @@ export default function SavingsAccountPage() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 onClick={resetForm}
-                className="flex-1 bg-gradient-brand text-white font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all shadow-blue text-sm"
+                className="flex-1 fin-ocean text-white font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all text-sm"
               >
                 Open Another Account
               </button>
@@ -478,7 +478,7 @@ export default function SavingsAccountPage() {
                 onClick={() => {
                   window.dispatchEvent(new CustomEvent('navigate', { detail: 'view-accounts' }));
                 }}
-                className="flex-1 bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all border border-blue-500/20 text-sm"
+                className="flex-1 bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all border border-cyan-300/20 text-sm"
               >
                 View All Accounts
               </button>

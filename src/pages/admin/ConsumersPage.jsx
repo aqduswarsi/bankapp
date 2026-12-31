@@ -168,28 +168,28 @@ export default function ConsumersPage() {
 
   const Field = ({ icon: Icon, label, value }) => (
     <div className="flex items-start gap-2.5">
-      <Icon size={13} className="text-blue-400 mt-0.5 flex-shrink-0" />
+      <Icon size={13} className="text-cyan-300 mt-0.5 flex-shrink-0" />
       <div className="min-w-0">
-        <p className="text-[10px] text-slate-500 uppercase tracking-wide">{label}</p>
+        <p className="text-[10px] text-slate-400 uppercase tracking-wide">{label}</p>
         <p className="text-sm text-white font-medium truncate">{value || "—"}</p>
       </div>
     </div>
   );
 
-  const inputCls = "w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all";
+  const inputCls = "w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all";
   const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
       {/* Header */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="font-bold text-white text-lg mb-1">Consumer Management</h2>
             <p className="text-sm text-slate-400">Manage all registered consumers</p>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-slate-500 bg-white/5 px-3 py-1.5 rounded-lg border border-blue-500/10">
+            <span className="text-xs text-slate-400 bg-white/5 px-3 py-1.5 rounded-lg border border-cyan-300/10">
               Total: {filtered.length}
             </span>
           </div>
@@ -197,14 +197,14 @@ export default function ConsumersPage() {
       </div>
 
       {/* Filters Card */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4 sm:p-5">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4 sm:p-5">
         <div className="flex flex-col gap-4">
           <div className="relative">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
             <input 
               type="text" 
               placeholder="Search by name, mobile, membership no or aadhar..."
-              className="w-full bg-white/4 border border-blue-500/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all"
+              className="w-full bg-white/4 border border-cyan-300/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
               value={search} 
               onChange={(e) => setSearch(e.target.value)} 
             />
@@ -219,11 +219,11 @@ export default function ConsumersPage() {
             <select 
               value={cityFilter}
               onChange={(e) => setCityFilter(e.target.value)}
-              className="bg-white/5 border border-blue-500/15 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-blue-400"
+              className="bg-white/5 border border-cyan-300/15 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-teal-300"
             >
-              <option value="all" className="bg-[#08122a]">All Cities</option>
+              <option value="all" className="bg-[#0b222e]">All Cities</option>
               {cities.filter(c => c !== "all").map(city => (
-                <option key={city} value={city} className="bg-[#08122a]">{city}</option>
+                <option key={city} value={city} className="bg-[#0b222e]">{city}</option>
               ))}
             </select>
 
@@ -233,7 +233,7 @@ export default function ConsumersPage() {
                   setCityFilter("all");
                   setSearch("");
                 }}
-                className="text-xs text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-1"
+                className="text-xs text-cyan-300 hover:text-teal-200 transition-colors flex items-center gap-1"
               >
                 <X size={12} /> Clear all
               </button>
@@ -243,18 +243,18 @@ export default function ConsumersPage() {
       </div>
 
       {/* Consumer List - Table View */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
         <div className="overflow-x-auto">
           {loading ? (
-            <div className="py-12 text-center text-slate-500 text-sm">Loading...</div>
+            <div className="py-12 text-center text-slate-400 text-sm">Loading...</div>
           ) : error ? (
             <div className="py-12 text-center text-red-400 text-sm">{error}</div>
           ) : filtered.length === 0 ? (
-            <div className="py-12 text-center text-slate-600">No consumers found.</div>
+            <div className="py-12 text-center text-slate-400">No consumers found.</div>
           ) : (
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-xs text-slate-400 border-b border-blue-500/10">
+                <tr className="text-xs text-slate-400 border-b border-cyan-300/10">
                   <th className="text-left py-3 px-4 font-medium">#</th>
                   <th className="text-left py-3 px-4 font-medium">Name</th>
                   <th className="text-left py-3 px-4 font-medium">Membership ID</th>
@@ -266,24 +266,24 @@ export default function ConsumersPage() {
               </thead>
               <tbody>
                 {filtered.map((c, index) => (
-                  <tr key={c._id} className="border-b border-blue-500/5 hover:bg-white/5 transition-all">
-                    <td className="py-3 px-4 text-slate-500">{index + 1}</td>
+                  <tr key={c._id} className="border-b border-cyan-300/5 hover:bg-white/5 transition-all">
+                    <td className="py-3 px-4 text-slate-400">{index + 1}</td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-gradient-brand flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0">
+                        <div className="w-7 h-7 rounded-full fin-ocean flex items-center justify-center text-[10px] font-bold text-white flex-shrink-0">
                           {c.name?.[0]?.toUpperCase()}
                         </div>
                         <span className="text-white font-medium capitalize">{c.name}</span>
                       </div>
                     </td>
-                    <td className="py-3 px-4 font-mono text-xs text-blue-400">{c.membership_no}</td>
+                    <td className="py-3 px-4 font-mono text-xs text-cyan-300">{c.membership_no}</td>
                     <td className="py-3 px-4 text-slate-300">{c.phone}</td>
                     <td className="py-3 px-4 text-slate-400 hidden sm:table-cell">{c.city}</td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => openDetailModal(c)}
-                          className="p-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 transition-all"
+                          className="p-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-300 transition-all"
                           title="View Details"
                         >
                           <Eye size={14} />
@@ -311,7 +311,7 @@ export default function ConsumersPage() {
                             detail: 'consumer-transactions' 
                           }));
                         }}
-                        className="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-400 text-xs font-semibold hover:bg-blue-500/30 transition-all flex items-center gap-1.5 whitespace-nowrap"
+                        className="px-3 py-1.5 rounded-lg bg-cyan-400/20 text-cyan-300 text-xs font-semibold hover:bg-cyan-400/30 transition-all flex items-center gap-1.5 whitespace-nowrap"
                         title="View Transactions"
                       >
                         <ArrowRightLeft size={12} />
@@ -328,12 +328,12 @@ export default function ConsumersPage() {
 
       {/* ── DETAIL MODAL ── */}
       {showDetailModal && selectedConsumer && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-blue-500/20 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-cyan-300/20 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
             <button onClick={closeDetailModal} className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors text-xl z-10">✕</button>
 
-            <div className="flex items-center gap-4 mb-6 pb-4 border-b border-blue-500/10">
-              <div className="w-16 h-16 rounded-full bg-gradient-brand flex items-center justify-center font-bold text-xl text-white flex-shrink-0">
+            <div className="flex items-center gap-4 mb-6 pb-4 border-b border-cyan-300/10">
+              <div className="w-16 h-16 rounded-full fin-ocean flex items-center justify-center font-bold text-xl text-white flex-shrink-0">
                 {selectedConsumer.name?.[0]?.toUpperCase()}
               </div>
               <div className="flex-1 min-w-0">
@@ -370,14 +370,14 @@ export default function ConsumersPage() {
             </div>
 
             {selectedConsumer.photo && (
-              <div className="mt-6 pt-4 border-t border-blue-500/10">
-                <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-2">Photo</p>
-                <img src={selectedConsumer.photo} alt={selectedConsumer.name} className="w-24 h-24 rounded-xl object-cover border border-blue-500/15" />
+              <div className="mt-6 pt-4 border-t border-cyan-300/10">
+                <p className="text-[10px] text-slate-400 uppercase tracking-wide mb-2">Photo</p>
+                <img src={selectedConsumer.photo} alt={selectedConsumer.name} className="w-24 h-24 rounded-xl object-cover border border-cyan-300/15" />
               </div>
             )}
 
-            <div className="mt-6 pt-4 border-t border-blue-500/10 flex gap-3">
-              <button onClick={closeDetailModal} className="flex-1 py-2.5 bg-gradient-brand text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all shadow-blue">Close</button>
+            <div className="mt-6 pt-4 border-t border-cyan-300/10 flex gap-3">
+              <button onClick={closeDetailModal} className="flex-1 py-2.5 fin-ocean text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all">Close</button>
             </div>
           </div>
         </div>
@@ -385,8 +385,8 @@ export default function ConsumersPage() {
 
       {/* ── EDIT MODAL ── */}
       {showEditModal && editingConsumer && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-blue-500/20 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-cyan-300/20 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl relative">
             <button onClick={() => setShowEditModal(false)} className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors text-xl z-10">✕</button>
 
             <div className="flex items-center gap-3 mb-6">
@@ -401,18 +401,18 @@ export default function ConsumersPage() {
 
             <form onSubmit={handleEditSubmit} className="space-y-4">
               {/* Photo Upload Section */}
-              <div className="border-2 border-dashed border-blue-500/20 rounded-xl p-4 text-center hover:border-blue-400/40 transition-all">
+              <div className="border-2 border-dashed border-cyan-300/20 rounded-xl p-4 text-center hover:border-teal-300/40 transition-all">
                 {editPhotoPreview ? (
                   <img src={editPhotoPreview} alt="preview" className="w-20 h-20 rounded-xl object-cover mx-auto mb-2" />
                 ) : (
                   <>
-                    <Upload size={24} className="text-slate-500 mx-auto mb-1" />
+                    <Upload size={24} className="text-slate-400 mx-auto mb-1" />
                     <p className="text-xs text-slate-400">Click to upload photo</p>
                   </>
                 )}
                 <input type="file" className="hidden" id="edit-photo-upload" accept="image/*" onChange={handleEditPhotoChange} />
                 <label htmlFor="edit-photo-upload"
-                  className="mt-2 inline-block px-4 py-1.5 bg-blue-500/10 border border-blue-500/20 rounded-lg text-xs text-blue-400 cursor-pointer hover:bg-blue-500/20 transition-all">
+                  className="mt-2 inline-block px-4 py-1.5 bg-cyan-400/10 border border-cyan-300/20 rounded-lg text-xs text-cyan-300 cursor-pointer hover:bg-cyan-400/20 transition-all">
                   {editPhotoPreview ? "Change Photo" : "Upload Photo"}
                 </label>
               </div>
@@ -461,25 +461,25 @@ export default function ConsumersPage() {
                 <div>
                   <label className={labelCls}>Gender</label>
                   <select name="gender" value={editingConsumer.gender || ""} onChange={handleEditChange} className={inputCls}>
-                    <option value="Male" className="bg-[#08122a]">Male</option>
-                    <option value="Female" className="bg-[#08122a]">Female</option>
-                    <option value="Other" className="bg-[#08122a]">Other</option>
+                    <option value="Male" className="bg-[#0b222e]">Male</option>
+                    <option value="Female" className="bg-[#0b222e]">Female</option>
+                    <option value="Other" className="bg-[#0b222e]">Other</option>
                   </select>
                 </div>
                 <div>
                   <label className={labelCls}>Marital Status</label>
                   <select name="merital" value={editingConsumer.merital || ""} onChange={handleEditChange} className={inputCls}>
-                    <option value="Single" className="bg-[#08122a]">Single</option>
-                    <option value="Married" className="bg-[#08122a]">Married</option>
-                    <option value="Divorced" className="bg-[#08122a]">Divorced</option>
-                    <option value="Widowed" className="bg-[#08122a]">Widowed</option>
+                    <option value="Single" className="bg-[#0b222e]">Single</option>
+                    <option value="Married" className="bg-[#0b222e]">Married</option>
+                    <option value="Divorced" className="bg-[#0b222e]">Divorced</option>
+                    <option value="Widowed" className="bg-[#0b222e]">Widowed</option>
                   </select>
                 </div>
                 <div>
                   <label className={labelCls}>Nationality</label>
                   <select name="nationality" value={editingConsumer.nationality || ""} onChange={handleEditChange} className={inputCls}>
-                    <option value="INDIAN" className="bg-[#08122a]">Indian</option>
-                    <option value="NEPALI" className="bg-[#08122a]">Nepali</option>
+                    <option value="INDIAN" className="bg-[#0b222e]">Indian</option>
+                    <option value="NEPALI" className="bg-[#0b222e]">Nepali</option>
                   </select>
                 </div>
                 <div>
@@ -524,9 +524,9 @@ export default function ConsumersPage() {
                 </div>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-blue-500/10">
+              <div className="flex justify-end gap-3 pt-4 border-t border-cyan-300/10">
                 <button type="button" onClick={() => setShowEditModal(false)} className="px-6 py-2.5 bg-white/10 text-white font-medium rounded-xl hover:bg-white/20 transition-all text-sm">Cancel</button>
-                <button type="submit" disabled={updating} className="px-6 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50">
+                <button type="submit" disabled={updating} className="px-6 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50">
                   {updating ? "Updating..." : "Update Consumer"}
                 </button>
               </div>

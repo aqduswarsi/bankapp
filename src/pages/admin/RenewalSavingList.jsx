@@ -178,14 +178,14 @@ export default function RenewalSavingList() {
     window.dispatchEvent(new CustomEvent('navigate', { detail: 'renewal-savings' }));
   };
 
-  const inputCls = "w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all";
+  const inputCls = "w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all";
   const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
 
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600/20 to-emerald-500/10 border border-emerald-500/20 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/15 rounded-[18px] p-5 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="font-bold text-white text-xl">Renewal Savings List</h2>
@@ -193,7 +193,7 @@ export default function RenewalSavingList() {
           </div>
           <button
             onClick={goToAddRenewal}
-            className="flex items-center gap-2 px-4 py-2.5 bg-gradient-brand text-white font-semibold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm whitespace-nowrap"
+            className="flex items-center gap-2 px-4 py-2.5 fin-ocean text-white font-semibold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm whitespace-nowrap"
           >
             <Plus size={16} /> Add New Renewal
           </button>
@@ -202,25 +202,25 @@ export default function RenewalSavingList() {
 
       {/* Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4 text-center">
-          <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Total Records</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4 text-center">
+          <p className="text-[10px] text-slate-400 uppercase tracking-wide mb-1">Total Records</p>
           <p className="text-2xl font-bold text-white">{stats.totalRecords}</p>
         </div>
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4 text-center">
-          <p className="text-[10px] text-slate-500 uppercase tracking-wide mb-1">Total Deposit</p>
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4 text-center">
+          <p className="text-[10px] text-slate-400 uppercase tracking-wide mb-1">Total Deposit</p>
           <p className="text-2xl font-bold text-emerald-400">{formatCurrency(stats.totalDeposit)}</p>
         </div>
       </div>
 
       {/* Search */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               placeholder="Search by name, account no, branch..."
-              className="w-full bg-white/5 border border-blue-500/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all"
+              className="w-full bg-white/5 border border-cyan-300/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -228,7 +228,7 @@ export default function RenewalSavingList() {
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="p-2.5 rounded-xl bg-white/5 border border-blue-500/15 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
+              className="p-2.5 rounded-xl bg-white/5 border border-cyan-300/15 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
             >
               <X size={14} />
             </button>
@@ -237,35 +237,35 @@ export default function RenewalSavingList() {
       </div>
 
       {/* List */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-blue-500/10">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-cyan-300/10">
           <h3 className="font-semibold text-white">Renewal Records</h3>
-          <span className="text-xs text-slate-500">{filtered.length} records</span>
+          <span className="text-xs text-slate-400">{filtered.length} records</span>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-slate-500 text-sm">Loading...</div>
+          <div className="py-12 text-center text-slate-400 text-sm">Loading...</div>
         ) : filtered.length === 0 ? (
           <div className="py-16 text-center flex flex-col items-center gap-3">
             <FileText size={48} className="text-slate-700" />
-            <p className="text-slate-500 font-medium">No records found</p>
-            <p className="text-xs text-slate-600">Try adjusting your search or add a new renewal record.</p>
+            <p className="text-slate-400 font-medium">No records found</p>
+            <p className="text-xs text-slate-400">Try adjusting your search or add a new renewal record.</p>
             <button
               onClick={goToAddRenewal}
-              className="mt-2 flex items-center gap-2 px-4 py-2 bg-gradient-brand text-white font-semibold rounded-xl shadow-blue hover:-translate-y-0.5 transition-all text-sm"
+              className="mt-2 flex items-center gap-2 px-4 py-2 fin-ocean text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all text-sm"
             >
               <Plus size={16} /> Add New Renewal
             </button>
           </div>
         ) : (
-          <div className="divide-y divide-blue-500/5">
+          <div className="divide-y divide-cyan-300/5">
             {filtered.map((item) => {
               const isOpen = expandedId === item._id;
               return (
                 <div key={item._id} className="px-5 py-4 hover:bg-white/3 transition-all">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-gradient-brand flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
+                      <div className="w-9 h-9 rounded-full fin-ocean flex items-center justify-center text-xs font-bold text-white flex-shrink-0">
                         {item.holdername?.[0]?.toUpperCase()}
                       </div>
                       <div className="min-w-0">
@@ -277,7 +277,7 @@ export default function RenewalSavingList() {
                       <span className="hidden md:block text-xs text-emerald-400 font-semibold">
                         {formatCurrency(item.deposit_amount)}
                       </span>
-                      <span className="hidden sm:block text-[10px] px-2 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase font-bold">
+                      <span className="hidden sm:block text-[10px] px-2 py-1 rounded-full bg-cyan-400/20 text-cyan-300 border border-cyan-300/30 uppercase font-bold">
                         {item.deposit_by}
                       </span>
                       {/* Edit Button */}
@@ -308,34 +308,34 @@ export default function RenewalSavingList() {
                   </div>
 
                   {isOpen && (
-                    <div className="mt-3 pt-3 border-t border-blue-500/10">
+                    <div className="mt-3 pt-3 border-t border-cyan-300/10">
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Account No</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Account No</p>
                           <p className="text-sm text-white font-mono">{item.accountno}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Holder Name</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Holder Name</p>
                           <p className="text-sm text-white capitalize">{item.holdername}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Phone</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Phone</p>
                           <p className="text-sm text-white">{item.phone}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Branch</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Branch</p>
                           <p className="text-sm text-white capitalize">{item.branch}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Deposit Amount</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Deposit Amount</p>
                           <p className="text-sm text-emerald-400 font-semibold">{formatCurrency(item.deposit_amount)}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Deposit By</p>
-                          <p className="text-sm text-blue-400 uppercase font-semibold">{item.deposit_by}</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Deposit By</p>
+                          <p className="text-sm text-cyan-300 uppercase font-semibold">{item.deposit_by}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Date</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Date</p>
                           <p className="text-sm text-white">
                             {new Date(item.createdAt).toLocaleDateString('en-IN', {
                               day: '2-digit', month: '2-digit', year: 'numeric'
@@ -354,8 +354,8 @@ export default function RenewalSavingList() {
 
       {/* ── DELETE CONFIRM MODAL ── */}
       {showDeleteModal && renewalToDelete && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-red-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-red-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center">
                 <AlertCircle size={28} className="text-red-400" />
@@ -369,7 +369,7 @@ export default function RenewalSavingList() {
             <p className="text-sm text-slate-300 mb-6">
               Are you sure you want to delete renewal record for <span className="text-white font-semibold">{renewalToDelete.holdername}</span>?
               <br />
-              <span className="text-xs text-slate-500">Account Number: #{renewalToDelete.accountno}</span>
+              <span className="text-xs text-slate-400">Account Number: #{renewalToDelete.accountno}</span>
             </p>
 
             <div className="flex gap-3">
@@ -393,8 +393,8 @@ export default function RenewalSavingList() {
 
       {/* ── EDIT MODAL ── */}
       {showEditModal && editingRenewal && (
-        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-up">
-          <div className="bg-[#0c1a3a] border border-emerald-500/20 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4 fin-enter">
+          <div className="fin-dialog border border-emerald-500/20 rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setShowEditModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white text-xl"
@@ -482,12 +482,12 @@ export default function RenewalSavingList() {
                   className={inputCls}
                   required
                 >
-                  <option value="BANK" className="bg-[#08122a]">Bank</option>
-                  <option value="ONLINE" className="bg-[#08122a]">Online</option>
+                  <option value="BANK" className="bg-[#0b222e]">Bank</option>
+                  <option value="ONLINE" className="bg-[#0b222e]">Online</option>
                 </select>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-blue-500/10">
+              <div className="flex justify-end gap-3 pt-4 border-t border-cyan-300/10">
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
@@ -498,7 +498,7 @@ export default function RenewalSavingList() {
                 <button
                   type="submit"
                   disabled={updating}
-                  className="px-6 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50"
+                  className="px-6 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50"
                 >
                   {updating ? "Updating..." : "Update Renewal"}
                 </button>

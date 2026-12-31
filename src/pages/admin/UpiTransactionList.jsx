@@ -66,13 +66,13 @@ export default function UpiTransactionList() {
   };
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
 
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600/20 to-blue-500/10 border border-blue-500/20 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/15 rounded-[18px] p-5 sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center flex-shrink-0">
-            <ArrowRightLeft size={20} className="text-blue-400" />
+          <div className="w-11 h-11 rounded-xl bg-cyan-400/20 border border-cyan-300/30 flex items-center justify-center flex-shrink-0">
+            <ArrowRightLeft size={20} className="text-cyan-300" />
           </div>
           <div>
             <h2 className="font-bold text-white text-xl">UPI Transactions</h2>
@@ -82,14 +82,14 @@ export default function UpiTransactionList() {
       </div>
 
       {/* Search */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
-            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+            <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
             <input
               type="text"
               placeholder="Search by name, account no, description..."
-              className="w-full bg-white/5 border border-blue-500/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all"
+              className="w-full bg-white/5 border border-cyan-300/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -97,7 +97,7 @@ export default function UpiTransactionList() {
           {search && (
             <button
               onClick={() => setSearch("")}
-              className="p-2.5 rounded-xl bg-white/5 border border-blue-500/15 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
+              className="p-2.5 rounded-xl bg-white/5 border border-cyan-300/15 text-slate-400 hover:text-white hover:bg-white/10 transition-all"
             >
               <X size={14} />
             </button>
@@ -106,24 +106,24 @@ export default function UpiTransactionList() {
       </div>
 
       {/* List */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-blue-500/10">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-cyan-300/10">
           <h3 className="font-semibold text-white">Transaction Records</h3>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-400">
             {filtered.length === 0 ? "0 records" : `Showing ${visibleTransactions.length} of ${filtered.length}`}
           </span>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-slate-500 text-sm">Loading...</div>
+          <div className="py-12 text-center text-slate-400 text-sm">Loading...</div>
         ) : filtered.length === 0 ? (
           <div className="py-16 text-center flex flex-col items-center gap-3">
             <FileText size={48} className="text-slate-700" />
-            <p className="text-slate-500 font-medium">No UPI transactions found</p>
-            <p className="text-xs text-slate-600">No external transactions available.</p>
+            <p className="text-slate-400 font-medium">No UPI transactions found</p>
+            <p className="text-xs text-slate-400">No external transactions available.</p>
           </div>
         ) : (
-          <div className="divide-y divide-blue-500/5">
+          <div className="divide-y divide-cyan-300/5">
             {visibleTransactions.map((item) => {
               const isOpen = expandedId === item.id;
               const isNegative = (item.amount || 0) < 0;
@@ -131,7 +131,7 @@ export default function UpiTransactionList() {
                 <div key={item.id} className="px-5 py-4 hover:bg-white/3 transition-all">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3 flex-1 min-w-0">
-                      <div className="w-9 h-9 rounded-full bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-xs font-bold text-blue-400 flex-shrink-0">
+                      <div className="w-9 h-9 rounded-full bg-cyan-400/20 border border-cyan-300/30 flex items-center justify-center text-xs font-bold text-cyan-300 flex-shrink-0">
                         {item.holdername?.[0]?.toUpperCase() || 'U'}
                       </div>
                       <div className="min-w-0">
@@ -145,7 +145,7 @@ export default function UpiTransactionList() {
                       <span className={`hidden md:block text-xs font-semibold ${isNegative ? "text-red-400" : "text-emerald-400"}`}>
                         {formatCurrency(item.amount)}
                       </span>
-                      <span className="hidden sm:block text-[10px] px-2 py-1 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 uppercase font-bold max-w-[220px] truncate">
+                      <span className="hidden sm:block text-[10px] px-2 py-1 rounded-full bg-cyan-400/20 text-cyan-300 border border-cyan-300/30 uppercase font-bold max-w-[220px] truncate">
                         {item.description || 'External'}
                       </span>
                       <span className="text-[10px] px-2 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-bold">
@@ -163,36 +163,36 @@ export default function UpiTransactionList() {
                   </div>
 
                   {isOpen && (
-                    <div className="mt-3 pt-3 border-t border-blue-500/10">
+                    <div className="mt-3 pt-3 border-t border-cyan-300/10">
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Account No</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Account No</p>
                           <p className="text-sm text-white font-mono">{item.account}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Holder Name</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Holder Name</p>
                           <p className="text-sm text-white capitalize">{item.holdername || 'Unknown'}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Phone</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Phone</p>
                           <p className="text-sm text-white">{item.phone || 'N/A'}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Branch</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Branch</p>
                           <p className="text-sm text-white capitalize">{item.branch || 'N/A'}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Amount</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Amount</p>
                           <p className={`text-sm font-semibold ${isNegative ? "text-red-400" : "text-emerald-400"}`}>
                             {formatCurrency(item.amount)}
                           </p>
                         </div>
                         <div className="col-span-2 sm:col-span-1">
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Description</p>
-                          <p className="text-sm text-blue-400 font-semibold break-words">{item.description || 'External Transaction'}</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Description</p>
+                          <p className="text-sm text-cyan-300 font-semibold break-words">{item.description || 'External Transaction'}</p>
                         </div>
                         <div>
-                          <p className="text-[10px] text-slate-500 uppercase tracking-wide">Date</p>
+                          <p className="text-[10px] text-slate-400 uppercase tracking-wide">Date</p>
                           <p className="text-sm text-white">
                             {new Date(item.date).toLocaleDateString('en-IN', {
                               day: '2-digit', month: '2-digit', year: 'numeric'
@@ -209,10 +209,10 @@ export default function UpiTransactionList() {
         )}
 
         {hasMore && (
-          <div className="px-5 py-4 border-t border-blue-500/10 flex justify-center">
+          <div className="px-5 py-4 border-t border-cyan-300/10 flex justify-center">
             <button
               onClick={() => setVisibleCount((c) => c + 10)}
-              className="px-5 py-2 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold hover:bg-blue-500/20 transition-all"
+              className="px-5 py-2 rounded-xl bg-cyan-400/10 border border-cyan-300/20 text-cyan-300 text-sm font-semibold hover:bg-cyan-400/20 transition-all"
             >
               Show More
             </button>

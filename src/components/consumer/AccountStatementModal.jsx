@@ -1,3 +1,4 @@
+import { brandName } from '../../brand';
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X, Download, FileText, Phone, Mail } from "lucide-react";
@@ -166,7 +167,7 @@ export default function AccountStatementModal({ account, onClose }) {
               </div>
               <div className="text-right">
                 <h1 className="text-3xl font-extrabold" style={{ color: "#D94A2F" }}>
-                  GLB Pay
+                  {brandName}
                 </h1>
                 <p className="text-xs text-gray-500 mt-0.5">Digital Banking</p>
               </div>
@@ -315,7 +316,7 @@ export default function AccountStatementModal({ account, onClose }) {
                   *This is a computer generated statement and so valid without signature.
                 </p>
                 <p className="text-[10px] text-gray-400 mt-2">
-                  This statement was generated from GLB Pay on {new Date().toLocaleString("en-IN")}.
+                  This statement was generated from {brandName} on {new Date().toLocaleString("en-IN")}.
                 </p>
               </div>
             </div>

@@ -1,3 +1,4 @@
+import { brandName, brandFirst, brandLast } from '../brand';
 import { useState } from 'react';
 import {
   LayoutDashboard, Wallet, CreditCard, ArrowLeftRight,
@@ -70,7 +71,7 @@ function Sidebar({ active, setActive, collapsed, setCollapsed, user, onLogout, m
         {!collapsed && (
           <div className="overflow-hidden">
             <p className="font-display font-extrabold text-white text-[18px] leading-none whitespace-nowrap">
-              GLB <span className="gradient-text">Pay</span>
+              {brandFirst} <span className="gradient-text">{brandLast}</span>
             </p>
             <p className="text-[8px] font-bold tracking-[2px] text-slate-600 mt-0.5">DIGITAL BANKING</p>
           </div>
@@ -229,7 +230,7 @@ function DashboardPage() {
             <TrendingUp size={13}/> <span className="text-emerald-400 font-bold">+8.2%</span> vs last month
           </div>
           <div className="pt-3 border-t border-white/10 flex justify-between items-center text-xs text-white/45 font-mono">
-            <span>GLB Pay •••• 4821</span><Shield size={12}/>
+            <span>{brandName} •••• 4821</span><Shield size={12}/>
           </div>
         </div>
 
@@ -360,7 +361,7 @@ function DashboardPage() {
               <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-white/5"/>
               <div className="flex justify-between items-start">
                 <div>
-                  <p className="font-display font-black text-[18px] text-white">GLB Pay</p>
+                  <p className="font-display font-black text-[18px] text-white">{brandName}</p>
                   <p className="text-[9px] tracking-[2px] text-white/45 mt-0.5">DIGITAL BANKING</p>
                 </div>
                 <div className="w-9 h-7 rounded-md bg-gradient-to-br from-yellow-400 to-yellow-700 border border-white/15"/>

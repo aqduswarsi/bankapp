@@ -225,14 +225,14 @@ export default function AgentList() {
   };
 
   const inputCls =
-    "w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all";
+    "w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all";
   const labelCls =
     "flex items-center gap-2 text-xs font-semibold text-slate-300 mb-2";
 
   return (
     <div className="flex flex-col gap-5">
       {/* Header */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-5">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-5">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-white">Agent Management</h2>
@@ -242,7 +242,7 @@ export default function AgentList() {
           </div>
           <button
             onClick={() => setShowAddModal(true)}
-            className="flex items-center gap-2 px-4 py-2.5 bg-gradient-brand text-white font-semibold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm"
+            className="flex items-center gap-2 px-4 py-2.5 fin-ocean text-white font-semibold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm"
           >
             <UserPlus size={16} /> Add Agent
           </button>
@@ -250,16 +250,16 @@ export default function AgentList() {
       </div>
 
       {/* Search */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
         <div className="relative">
           <Search
             size={14}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
           />
           <input
             type="text"
             placeholder="Search by name, agent code, mobile or email..."
-            className="w-full bg-white/5 border border-blue-500/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all"
+            className="w-full bg-white/5 border border-cyan-300/15 rounded-xl py-2.5 pl-9 pr-4 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
           />
@@ -267,25 +267,25 @@ export default function AgentList() {
       </div>
 
       {/* Table */}
-      <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] p-4">
+      <div className="fin-surface border border-cyan-300/10 rounded-[18px] p-4">
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-semibold text-white">Agent List</h3>
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-slate-400">
             {filteredAgents.length} agents
           </span>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-slate-500">Loading...</div>
+          <div className="py-12 text-center text-slate-400">Loading...</div>
         ) : filteredAgents.length === 0 ? (
-          <div className="py-12 text-center text-slate-600">
+          <div className="py-12 text-center text-slate-400">
             No agents found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
-                <tr className="text-xs text-slate-400 border-b border-blue-500/10">
+                <tr className="text-xs text-slate-400 border-b border-cyan-300/10">
                   <th className="text-left py-3 px-3 font-medium">#</th>
                   <th className="text-left py-3 px-3 font-medium">
                     Agent Code
@@ -302,12 +302,12 @@ export default function AgentList() {
                 {filteredAgents.map((agent, index) => (
                   <tr
                     key={agent._id || index}
-                    className="border-b border-blue-500/5 hover:bg-white/5 transition-all"
+                    className="border-b border-cyan-300/5 hover:bg-white/5 transition-all"
                   >
-                    <td className="py-3 px-3 text-slate-500 text-xs">
+                    <td className="py-3 px-3 text-slate-400 text-xs">
                       {index + 1}
                     </td>
-                    <td className="py-3 px-3 font-mono text-xs text-blue-400">
+                    <td className="py-3 px-3 font-mono text-xs text-cyan-300">
                       {agent.agentcode}
                     </td>
                     <td className="py-3 px-3 text-slate-300 capitalize">
@@ -326,7 +326,7 @@ export default function AgentList() {
                             setSelectedAgent(agent);
                             setShowDetailModal(true);
                           }}
-                          className="p-1.5 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 transition-all"
+                          className="p-1.5 rounded-lg bg-cyan-400/10 hover:bg-cyan-400/20 text-cyan-300 transition-all"
                           title="View Details"
                         >
                           <Eye size={14} />
@@ -358,7 +358,7 @@ export default function AgentList() {
       {/* ── ADD MODAL ── */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0c1a3a] border border-blue-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+          <div className="fin-dialog border border-cyan-300/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setShowAddModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white"
@@ -455,7 +455,7 @@ export default function AgentList() {
                   </button>
                 </div>
               </div>
-              <div className="flex justify-end gap-3 pt-4 border-t border-blue-500/10">
+              <div className="flex justify-end gap-3 pt-4 border-t border-cyan-300/10">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
@@ -466,7 +466,7 @@ export default function AgentList() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 transition-all text-sm disabled:opacity-50"
+                  className="px-5 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 transition-all text-sm disabled:opacity-50"
                 >
                   {submitting ? "Creating..." : "Create Agent"}
                 </button>
@@ -479,7 +479,7 @@ export default function AgentList() {
       {/* ── EDIT MODAL ── */}
       {showEditModal && editingAgent && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0c1a3a] border border-blue-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+          <div className="fin-dialog border border-cyan-300/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setShowEditModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white"
@@ -551,7 +551,7 @@ export default function AgentList() {
               <div>
                 <label className={labelCls}>
                   <Lock size={14} className="text-emerald-400" /> New Password{" "}
-                  <span className="text-xs text-slate-500">(Optional)</span>
+                  <span className="text-xs text-slate-400">(Optional)</span>
                 </label>
                 <div className="relative">
                   <input
@@ -571,7 +571,7 @@ export default function AgentList() {
                   </button>
                 </div>
               </div>
-              <div className="flex justify-end gap-3 pt-4 border-t border-blue-500/10">
+              <div className="flex justify-end gap-3 pt-4 border-t border-cyan-300/10">
                 <button
                   type="button"
                   onClick={() => setShowEditModal(false)}
@@ -582,7 +582,7 @@ export default function AgentList() {
                 <button
                   type="submit"
                   disabled={editLoading}
-                  className="px-5 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 transition-all text-sm disabled:opacity-50"
+                  className="px-5 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 transition-all text-sm disabled:opacity-50"
                 >
                   {editLoading ? "Updating..." : "Update Agent"}
                 </button>
@@ -595,7 +595,7 @@ export default function AgentList() {
       {/* ── DELETE MODAL ── */}
       {showDeleteModal && agentToDelete && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0c1a3a] border border-red-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+          <div className="fin-dialog border border-red-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-12 h-12 rounded-full bg-red-500/20 border border-red-500/30 flex items-center justify-center">
                 <AlertCircle size={28} className="text-red-400" />
@@ -615,7 +615,7 @@ export default function AgentList() {
               </span>
               ?
               <br />
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-400">
                 Agent Code: {agentToDelete.agentcode}
               </span>
             </p>
@@ -642,7 +642,7 @@ export default function AgentList() {
       {/* ── DETAIL MODAL ── */}
       {showDetailModal && selectedAgent && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0c1a3a] border border-blue-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+          <div className="fin-dialog border border-cyan-300/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={() => setShowDetailModal(false)}
               className="absolute top-4 right-4 text-slate-400 hover:text-white"
@@ -650,7 +650,7 @@ export default function AgentList() {
               <X size={20} />
             </button>
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-full bg-gradient-brand flex items-center justify-center font-bold text-xl text-white">
+              <div className="w-16 h-16 rounded-full fin-ocean flex items-center justify-center font-bold text-xl text-white">
                 {selectedAgent.name?.[0]?.toUpperCase()}
               </div>
               <div>
@@ -670,7 +670,7 @@ export default function AgentList() {
               ].map(({ label, value }) => (
                 <div
                   key={label}
-                  className="flex justify-between text-sm border-b border-blue-500/10 pb-2"
+                  className="flex justify-between text-sm border-b border-cyan-300/10 pb-2"
                 >
                   <span className="text-slate-400">{label}</span>
                   <span className="text-white font-mono">{value}</span>
@@ -679,7 +679,7 @@ export default function AgentList() {
             </div>
             <button
               onClick={() => setShowDetailModal(false)}
-              className="mt-6 w-full py-2.5 bg-gradient-brand text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all shadow-blue"
+              className="mt-6 w-full py-2.5 fin-ocean text-white font-semibold rounded-xl hover:-translate-y-0.5 transition-all"
             >
               Close
             </button>
@@ -690,7 +690,7 @@ export default function AgentList() {
       {/* ── SUCCESS MODAL ── */}
       {showSuccessModal && successData && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-[#0c1a3a] border border-emerald-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+          <div className="fin-dialog border border-emerald-500/20 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
             <button
               onClick={resetForm}
               className="absolute top-4 right-4 text-slate-400 hover:text-white"
@@ -708,14 +708,14 @@ export default function AgentList() {
                 </p>
               </div>
             </div>
-            <div className="bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
+            <div className="bg-gradient-to-r from-emerald-500/10 to-cyan-400/10 border border-emerald-500/20 rounded-xl p-4 mb-6 text-center">
               <p className="text-xs text-slate-400 mb-1">Agent Code</p>
               <p className="font-mono text-xl font-bold text-emerald-400 tracking-wider">
                 {successData.agentcode}
               </p>
             </div>
             <div className="space-y-2 mb-6">
-              <div className="flex justify-between text-sm border-b border-blue-500/10 pb-2">
+              <div className="flex justify-between text-sm border-b border-cyan-300/10 pb-2">
                 <span className="text-slate-400">Name</span>
                 <span className="text-white font-medium">
                   {successData.formData?.name}
@@ -734,13 +734,13 @@ export default function AgentList() {
                   resetForm();
                   setShowAddModal(true);
                 }}
-                className="flex-1 bg-gradient-brand text-white font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all shadow-blue text-sm"
+                className="flex-1 fin-ocean text-white font-semibold py-3 rounded-xl hover:-translate-y-0.5 transition-all text-sm"
               >
                 Add Another
               </button>
               <button
                 onClick={resetForm}
-                className="flex-1 bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all border border-blue-500/20 text-sm"
+                className="flex-1 bg-white/10 text-white font-semibold py-3 rounded-xl hover:bg-white/20 transition-all border border-cyan-300/20 text-sm"
               >
                 Close
               </button>

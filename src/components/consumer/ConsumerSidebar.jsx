@@ -1,3 +1,4 @@
+import { brandName, brandFirst, brandLast } from '../../brand';
 import {
   LogOut, ChevronLeft, LayoutDashboard, Wallet, ArrowRightLeft, User
 } from "lucide-react";
@@ -22,13 +23,13 @@ export default function ConsumerSidebar({
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 py-5 border-b border-[#E63946]/15 min-h-[72px] relative group">
         {collapsed ? (
-          <img src={logoImg} alt="GLB Pay" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
+          <img src={logoImg} alt={brandName} className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
         ) : (
           <div className="flex items-center gap-2.5">
-            <img src={logoImg} alt="GLB Pay" className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
+            <img src={logoImg} alt={brandName} className="w-10 h-10 rounded-xl object-contain flex-shrink-0" />
             <div className="overflow-hidden">
-              <p className="font-display font-extrabold text-white text-[18px] leading-none whitespace-nowrap">
-                GLB <span className="text-[#E63946]">Pay</span>
+              <p className="font-display font-extrabold text-white text-[16px] leading-none whitespace-nowrap">
+                {brandFirst} <span className="text-[#E63946]">{brandLast}</span>
               </p>
               <p className="text-[8px] font-bold tracking-[2px] text-slate-500 mt-0.5">CONSUMER PANEL</p>
             </div>

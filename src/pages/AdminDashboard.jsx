@@ -1,3 +1,4 @@
+import './admin/workspace.css';
 import PaymentRequests from "../components/admin/PaymentRequests";
 import { useState, useEffect } from "react";
 import AdminSidebar from "../components/admin/AdminSidebar";
@@ -87,8 +88,8 @@ export default function AdminDashboard({ admin, onLogout }) {
   };
 
   return (
-    <div className="min-h-screen bg-[#04080f] text-white">
-      <div className="fixed -top-20 left-48 w-[450px] h-[450px] rounded-full bg-blue-700/8 blur-[130px] pointer-events-none z-0" />
+    <div className="fin-admin fin-workspace min-h-screen bg-[#04080f] text-white">
+      <div className="fixed -top-20 left-48 w-[450px] h-[450px] rounded-full bg-[#0078AF]/15 blur-[130px] pointer-events-none z-0" />
       <div className="fixed bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none z-0" />
 
       <AdminSidebar

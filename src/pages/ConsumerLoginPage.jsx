@@ -1,3 +1,4 @@
+import { brandName } from '../brand';
 import { useState } from "react";
 import {
   Eye, EyeOff, Shield, ArrowLeft, Lock,
@@ -156,7 +157,7 @@ export default function ConsumerLoginPage({ onConsumerLogin, onBack }) {
                 </div>
               </div>
               <h2 className="font-display text-xl font-extrabold text-white">Consumer Login</h2>
-              <p className="text-xs text-slate-400 mt-1">GLB Pay Consumer Portal</p>
+              <p className="text-xs text-slate-400 mt-1">{brandName} Consumer Portal</p>
             </div>
 
             <div className="px-7 pb-7">

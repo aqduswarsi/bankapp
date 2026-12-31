@@ -1,3 +1,4 @@
+import { brandName } from '../../brand';
 import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X, Download, FileText, Phone, Mail } from "lucide-react";
@@ -145,23 +146,23 @@ export default function AccountStatementModal({ account, onClose }) {
       <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div className="relative bg-white rounded-2xl w-full max-w-5xl max-h-[95vh] overflow-y-auto shadow-2xl">
           {/* Sticky Header (UI only, not part of PDF) */}
-          <div className="sticky top-0 bg-white border-b border-gray-200 p-4 flex justify-between items-center z-10">
+          <div className="fin-admin sticky top-0 border-b border-teal-200/20 p-4 flex flex-wrap gap-2 justify-between items-center z-10">
             <div className="flex items-center gap-3">
-              <FileText size={20} className="text-orange-600" />
-              <h2 className="font-bold text-lg text-gray-800">Account Statement</h2>
+              <FileText size={20} className="text-teal-300" />
+              <h2 className="font-bold text-lg text-white">Account Statement</h2>
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={downloadPDF}
-                className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700 transition-all text-sm font-semibold"
+                className="flex items-center gap-2 px-4 py-2 fin-ocean rounded-lg transition-all text-sm font-semibold"
               >
                 <Download size={16} /> Download PDF
               </button>
               <button
                 onClick={() => setShowPreview(false)}
-                className="p-2 hover:bg-gray-100 rounded-lg transition-all"
+                className="p-2 hover:bg-white/10 rounded-lg transition-all"
               >
-                <X size={20} className="text-gray-600" />
+                <X size={20} className="text-slate-300" />
               </button>
             </div>
           </div>
@@ -179,7 +180,7 @@ export default function AccountStatementModal({ account, onClose }) {
               </div>
               <div className="text-right">
                 <h1 className="text-3xl font-extrabold" style={{ color: "#D94A2F" }}>
-                  GLB Pay
+                  {brandName}
                 </h1>
                 <p className="text-xs text-gray-500 mt-0.5">Digital Banking</p>
               </div>
@@ -335,7 +336,7 @@ export default function AccountStatementModal({ account, onClose }) {
                   *This is a computer generated statement and so valid without signature.
                 </p>
                 <p className="text-[10px] text-gray-400 mt-2">
-                  This statement was generated from GLB Pay on {new Date().toLocaleString("en-IN")}.
+                  This statement was generated from {brandName} on {new Date().toLocaleString("en-IN")}.
                 </p>
               </div>
             </div>
@@ -349,7 +350,7 @@ export default function AccountStatementModal({ account, onClose }) {
   // ==== FILTER MODAL ====
   return createPortal(
     <div className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-      <div className="relative bg-[#0c1a3a] border border-blue-500/20 rounded-2xl w-full max-w-md p-6 shadow-2xl">
+      <div className="fin-admin fin-workspace relative fin-dialog border border-cyan-300/20 rounded-2xl w-full max-w-md p-6 shadow-2xl">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 text-slate-400 hover:text-white transition-colors"
@@ -358,8 +359,8 @@ export default function AccountStatementModal({ account, onClose }) {
         </button>
 
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
-            <FileText size={24} className="text-blue-400" />
+          <div className="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-300/30 flex items-center justify-center">
+            <FileText size={24} className="text-cyan-300" />
           </div>
           <div>
             <h3 className="text-white font-bold text-lg">Account Statement</h3>
@@ -377,10 +378,10 @@ export default function AccountStatementModal({ account, onClose }) {
             <select
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
-              className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-blue-400"
+              className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300"
             >
               {filters.map((f) => (
-                <option key={f.value} value={f.value} className="bg-[#0c1a3a]">
+                <option key={f.value} value={f.value} className="bg-[#0b222e]">
                   {f.label}
                 </option>
               ))}
@@ -397,7 +398,7 @@ export default function AccountStatementModal({ account, onClose }) {
                   type="date"
                   value={fromDate}
                   onChange={(e) => setFromDate(e.target.value)}
-                  className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-blue-400"
+                  className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300"
                 />
               </div>
               <div>
@@ -408,7 +409,7 @@ export default function AccountStatementModal({ account, onClose }) {
                   type="date"
                   value={toDate}
                   onChange={(e) => setToDate(e.target.value)}
-                  className="w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-blue-400"
+                  className="w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-teal-300"
                 />
               </div>
             </div>
@@ -424,7 +425,7 @@ export default function AccountStatementModal({ account, onClose }) {
             <button
               onClick={fetchStatement}
               disabled={loading || (filter === "custom" && (!fromDate || !toDate))}
-              className="flex-1 py-2.5 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-xl transition-all text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 fin-ocean text-white font-bold rounded-xl transition-all text-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Loading...</>

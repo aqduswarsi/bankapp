@@ -268,13 +268,13 @@ const handleSubmit = async (e) => {
     localStorage.removeItem("renewal_savings_form");
   };
 
-  const inputCls = "w-full bg-white/5 border border-blue-500/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-600 outline-none focus:border-blue-400 focus:bg-blue-500/5 transition-all";
+  const inputCls = "w-full bg-white/5 border border-cyan-300/15 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-400 outline-none focus:border-teal-300 focus:bg-cyan-400/5 transition-all";
   const labelCls = "block text-xs font-medium text-slate-400 mb-1.5";
 
   return (
-    <div className="flex flex-col gap-5 animate-fade-up">
+    <div className="flex flex-col gap-5 fin-enter">
       {/* Header */}
-      <div className="bg-gradient-to-r from-emerald-600/20 to-emerald-500/10 border border-emerald-500/20 rounded-[18px] p-5 sm:p-6">
+      <div className="fin-surface border border-cyan-300/15 rounded-[18px] p-5 sm:p-6">
         <div className="flex items-center gap-3">
           <RefreshCw size={28} className="text-emerald-400" />
           <div>
@@ -285,8 +285,8 @@ const handleSubmit = async (e) => {
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="bg-gradient-card border border-blue-500/10 rounded-[18px] overflow-hidden">
-          <div className="flex items-center gap-2.5 px-5 sm:px-6 py-4 bg-white/3 border-b border-blue-500/10">
+        <div className="fin-surface border border-cyan-300/10 rounded-[18px] overflow-hidden">
+          <div className="flex items-center gap-2.5 px-5 sm:px-6 py-4 bg-white/3 border-b border-cyan-300/10">
             <FileText size={18} className="text-white" />
             <h3 className="font-semibold text-white text-base">Associate & Basic Details For Renewal</h3>
           </div>
@@ -313,7 +313,7 @@ const handleSubmit = async (e) => {
               <div className="relative">
                 <label className={labelCls}>Associate Code <span className="text-red-400">*</span></label>
                 <div className="relative">
-                  <CreditCard size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <CreditCard size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     name="associateCode"
@@ -325,26 +325,26 @@ const handleSubmit = async (e) => {
                   />
                   {fetchingAgent && (
                     <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      <Loader size={16} className="animate-spin text-blue-400" />
+                      <Loader size={16} className="animate-spin text-cyan-300" />
                     </div>
                   )}
                   {agentFound && !fetchingAgent && (
                     <CheckCircle size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400" />
                   )}
                 </div>
-                <p className="text-[10px] text-slate-500 mt-1">Enter associate/agent code to auto-fill name</p>
+                <p className="text-[10px] text-slate-400 mt-1">Enter associate/agent code to auto-fill name</p>
               </div>
 
               <div>
                 <label className={labelCls}>Associate Name</label>
                 <div className="relative">
-                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     name="associateName"
                     placeholder={agentFound ? "Associate Name will appear here" : "Enter Associate Code first"}
                     value={formData.associateName}
-                    className={`${inputCls} pl-10 ${agentFound ? 'text-emerald-400 font-medium' : 'text-slate-500'} cursor-default`}
+                    className={`${inputCls} pl-10 ${agentFound ? 'text-emerald-400 font-medium' : 'text-slate-400'} cursor-default`}
                     disabled
                   />
                 </div>
@@ -356,7 +356,7 @@ const handleSubmit = async (e) => {
               <div className="relative">
                 <label className={labelCls}>Account Number <span className="text-red-400">*</span></label>
                 <div className="relative">
-                  <CreditCard size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <CreditCard size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     name="accountNumber"
@@ -368,26 +368,26 @@ const handleSubmit = async (e) => {
                   />
                   {fetchingAccount && (
                     <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                      <Loader size={16} className="animate-spin text-blue-400" />
+                      <Loader size={16} className="animate-spin text-cyan-300" />
                     </div>
                   )}
                   {accountFound && !fetchingAccount && (
                     <CheckCircle size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-emerald-400" />
                   )}
                 </div>
-                <p className="text-[10px] text-slate-500 mt-1">Enter account number to auto-fill details</p>
+                <p className="text-[10px] text-slate-400 mt-1">Enter account number to auto-fill details</p>
               </div>
 
               <div>
                 <label className={labelCls}>Holder Name</label>
                 <div className="relative">
-                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     name="holderName"
                     placeholder={accountFound ? "Holder name will appear here" : "Enter Account Number first"}
                     value={formData.holderName}
-                    className={`${inputCls} pl-10 ${accountFound ? 'text-emerald-400 font-medium' : 'text-slate-500'} cursor-default`}
+                    className={`${inputCls} pl-10 ${accountFound ? 'text-emerald-400 font-medium' : 'text-slate-400'} cursor-default`}
                     disabled
                   />
                 </div>
@@ -399,13 +399,13 @@ const handleSubmit = async (e) => {
               <div>
                 <label className={labelCls}>Phone Number</label>
                 <div className="relative">
-                  <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <Phone size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="tel"
                     name="phoneNumber"
                     placeholder={accountFound ? "Phone will appear here" : "Enter Account Number first"}
                     value={formData.phoneNumber}
-                    className={`${inputCls} pl-10 ${accountFound ? 'text-emerald-400 font-medium' : 'text-slate-500'} cursor-default`}
+                    className={`${inputCls} pl-10 ${accountFound ? 'text-emerald-400 font-medium' : 'text-slate-400'} cursor-default`}
                     disabled
                   />
                 </div>
@@ -414,13 +414,13 @@ const handleSubmit = async (e) => {
               <div>
                 <label className={labelCls}>Branch Name</label>
                 <div className="relative">
-                  <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                  <Building2 size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input
                     type="text"
                     name="branchName"
                     placeholder={accountFound ? "Branch will appear here" : "Enter Account Number first"}
                     value={formData.branchName}
-                    className={`${inputCls} pl-10 ${accountFound ? 'text-emerald-400 font-medium' : 'text-slate-500'} cursor-default`}
+                    className={`${inputCls} pl-10 ${accountFound ? 'text-emerald-400 font-medium' : 'text-slate-400'} cursor-default`}
                     disabled
                   />
                 </div>
@@ -428,7 +428,7 @@ const handleSubmit = async (e) => {
             </div>
 
             {/* Account Details */}
-            <div className="border-t border-blue-500/10 pt-6 mt-4">
+            <div className="border-t border-cyan-300/10 pt-6 mt-4">
               <div className="flex items-center gap-2.5 mb-4">
                 <Wallet size={18} className="text-emerald-400" />
                 <h4 className="font-semibold text-white text-base">Account Details</h4>
@@ -457,20 +457,20 @@ const handleSubmit = async (e) => {
                     className={inputCls}
                     required
                   >
-                    <option value="bank" className="bg-[#08122a]">Bank</option>
-                    <option value="online" className="bg-[#08122a]">Online</option>
+                    <option value="bank" className="bg-[#0b222e]">Bank</option>
+                    <option value="online" className="bg-[#0b222e]">Online</option>
                   </select>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 mt-4 text-sm text-slate-400">
-                <Calendar size={16} className="text-blue-400" />
+                <Calendar size={16} className="text-cyan-300" />
                 <span>Renewal Date: <strong className="text-white">{formData.renewalDate}</strong></span>
               </div>
             </div>
 
             {/* Buttons */}
-            <div className="flex flex-wrap gap-3 pt-4 border-t border-blue-500/10">
+            <div className="flex flex-wrap gap-3 pt-4 border-t border-cyan-300/10">
               <button
                 type="button"
                 onClick={handleReset}
@@ -481,7 +481,7 @@ const handleSubmit = async (e) => {
               <button
                 type="submit"
                 disabled={processing}
-                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-brand text-white font-bold rounded-xl shadow-blue hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50"
+                className="flex items-center gap-2 px-6 py-2.5 fin-ocean text-white font-bold rounded-xl hover:-translate-y-0.5 hover:shadow-xl transition-all text-sm disabled:opacity-50"
               >
                 {processing ? (
                   <><Loader size={16} className="animate-spin" /> Processing...</>

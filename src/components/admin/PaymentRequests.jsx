@@ -1,3 +1,4 @@
+import { brandName } from '../../brand';
 import { useEffect, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { BellRing, Clock3, Check, X } from "lucide-react";
@@ -25,11 +26,11 @@ function Request({ item, now, decide, disabled }) {
   if (item.bank) {
     const { beneficiary, name, branch, ifsc, note } = item.bank;
     return (
-      <article className="rounded-2xl border border-sky-400/40 bg-[#101a30] p-5">
+      <article className="rounded-2xl border border-teal-200/25 fin-surface p-5">
         <strong className="text-2xl">{money.format(item.paise / 100)}</strong>
         <p className="text-sm text-slate-300">{new Date(item.createdAt).toLocaleString()}</p>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 my-4 text-sm">
-          {Object.entries({ Sender: item.holder, GLB: item.account, Phone: item.phone,
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 my-4 text-sm">
+          {Object.entries({ Sender: item.holder, [brandName]: item.account, Phone: item.phone,
             Beneficiary: beneficiary, Account: item.to, IFSC: ifsc, Bank: name, Branch: branch,
             Remark: note || "—", Reference: item._id }).map(([label, value]) =>
             <div key={label} className="contents"><dt className="text-slate-400">{label}</dt>
@@ -50,7 +51,7 @@ function Request({ item, now, decide, disabled }) {
     pa: item.to, am: (item.paise / 100).toFixed(2), cu: "INR"
   });
   return (
-    <article className="rounded-2xl border border-indigo-400/40 bg-[#101a30] p-5 shadow-2xl">
+    <article className="rounded-2xl border border-cyan-300/20 fin-surface p-5 shadow-2xl">
       <div className="flex items-center justify-between gap-3">
         <strong className="text-2xl">{money.format(item.paise / 100)}</strong>
         <span className={`flex gap-2 items-center tabular-nums font-bold ${seconds <= 15 ? "text-rose-300" : "text-amber-300"}`}>
@@ -68,7 +69,7 @@ function Request({ item, now, decide, disabled }) {
         </div>
       </div>
       <p className="text-sm text-amber-100">Verify the recipient in your bank app. Approve only after the transfer succeeds. Reject only if unpaid.</p>
-      <p className="mt-2 text-xs text-slate-300">At 0s the GLB hold ends. Never resend an uncertain payment.</p>
+      <p className="mt-2 text-xs text-slate-300">At 0s the {brandName} hold ends. Never resend an uncertain payment.</p>
       <div className="grid grid-cols-2 gap-3 mt-4">
         <button disabled={disabled || !seconds} onClick={() => decide(item, "approve")}
           className="flex items-center justify-center gap-2 rounded-xl bg-emerald-400 text-emerald-950 py-3 font-bold disabled:opacity-40"><Check size={18}/>Approve</button>
@@ -180,7 +181,7 @@ export default function PaymentRequests({ token, page, onCounts, navigate }) {
   async function decide(item, action) {
     if (lock.current || (!item.bank && Date.parse(item.expiresAt) <= Date.now() + offset.current)) return;
     if (item.bank && !window.confirm(action === "approve"
-      ? "Confirm payment of " + money.format(item.paise / 100) + " to " + item.to + " succeeded and debit GLB?"
+      ? "Confirm payment of " + money.format(item.paise / 100) + " to " + item.to + ` succeeded and debit ${brandName}?`
       : "Confirm no payment was made and release the hold?")) return;
     lock.current = true;
     setBusy(true);
@@ -190,7 +191,7 @@ export default function PaymentRequests({ token, page, onCounts, navigate }) {
       });
       if (!response.ok) throw new Error();
       const result = await response.json();
-      setNotice(result.status === "approved" ? "Approved · GLB debit posted" : "Rejected · Hold released");
+      setNotice(result.status === "approved" ? `Approved · ${brandName} debit posted` : "Rejected · Hold released");
       const key = item.bank ? "bankPending" : "pending";
       setQueue(old => ({ ...old, [key]: old[key].filter(x => x._id !== item._id) }));
     } catch {
@@ -206,9 +207,9 @@ export default function PaymentRequests({ token, page, onCounts, navigate }) {
   if (!page && !count && !notice) return null;
   return (
     <section aria-label="Payment requests" className={page ? "space-y-5" :
-      "fixed z-[100] right-3 top-20 w-[calc(100%-1.5rem)] max-w-md max-h-[calc(100dvh-6rem)] overflow-auto rounded-2xl bg-[#0b1426] shadow-2xl"}>
-      {notice && <p role="status" className="bg-slate-800 p-3 text-sm rounded-xl">{notice}</p>}
-      {(page || count > 0) && <div className="flex items-center gap-3 p-3">
+      "fixed z-[100] right-3 top-20 w-[calc(100%-1.5rem)] max-w-md max-h-[calc(100dvh-6rem)] overflow-auto rounded-2xl fin-dialog border border-teal-200/20 shadow-2xl"}>
+      {notice && <p role="status" className="fin-surface p-3 text-sm rounded-xl">{notice}</p>}
+      {(page || count > 0) && <div className="fin-surface rounded-2xl border border-cyan-300/15 flex items-center gap-3 p-4">
         <BellRing size={20} className="text-amber-300"/>
         <h2 className="text-lg font-semibold">Pending requests · {count}</h2>
       </div>}
@@ -216,7 +217,7 @@ export default function PaymentRequests({ token, page, onCounts, navigate }) {
       {page && other.length > 0 && (
         <div role="status" className="fixed bottom-4 right-4 z-30">
           <button onClick={() => { navigate(bank ? "upi-notifications" : "bank-notifications"); window.scrollTo(0, 0); }}
-            className="flex items-center gap-2 rounded-xl border border-sky-400/40 bg-[#101a30] px-4 py-3 text-sm font-semibold text-sky-200 shadow-xl">
+            className="flex items-center gap-2 rounded-xl border border-teal-200/25 fin-surface px-4 py-3 text-sm font-semibold text-sky-200 shadow-xl">
             <BellRing size={17} className="text-amber-300" />
             {bank ? "UPI Notifications" : "Bank Transfer Notifications"} · {other.length} →
           </button>
@@ -235,9 +236,10 @@ export default function PaymentRequests({ token, page, onCounts, navigate }) {
         </div>
       ))}
       {page && <>
-        {!pending.length && !error && <p className="text-slate-400 px-3">Waiting for new payments…</p>}
+        {!pending.length && !error && <p className="fin-surface rounded-2xl border border-cyan-300/15 text-slate-300 p-6">Waiting for new payments…</p>}
         <h2 className="font-semibold text-lg">Recent decisions</h2>
-        <div className="divide-y divide-slate-700 rounded-2xl bg-slate-900 px-4">
+        <div className="divide-y divide-slate-700 rounded-2xl fin-surface border border-cyan-300/15 px-4">
+          {!recent.length && !error && <p className="py-5 text-sm text-slate-400">No recent decisions.</p>}
           {recent.map(row => <div key={row._id} className="flex flex-wrap justify-between items-center gap-3 py-4 text-sm">
             <div className="min-w-0"><p className="break-all">{row.bank && row.bank.beneficiary + " · "}{row.to}</p>
               <p className="text-xs text-slate-400">{row.holder} · …{row._id.slice(-8)} · {new Date(row.createdAt).toLocaleString()}</p></div>
