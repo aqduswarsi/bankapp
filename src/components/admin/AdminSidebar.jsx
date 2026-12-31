@@ -2,7 +2,7 @@ import { brandName, brandFirst, brandLast } from '../../brand';
 import { useState } from "react";
 import {
   LogOut, ChevronLeft, ChevronDown, LayoutDashboard, Users, UserPlus,
-  Wallet, Eye, Banknote, UserCog, UserCheck, RefreshCw, Calendar,
+  Wallet, Eye, Banknote, BanknoteArrowDown, UserCog, UserCheck, RefreshCw, Calendar,
   FileText, List, ArrowRightLeft, QrCode, Landmark
 } from "lucide-react";
 import logoImg from "../../assets/logo.png";
@@ -107,7 +107,7 @@ export default function AdminSidebar({
         </div>
       )}
 
-      <nav className="flex-1 px-2.5 pt-4 flex flex-col gap-0.5 overflow-y-auto">
+      <nav className="flex-1 px-2.5 py-4 flex flex-col gap-1.5 overflow-y-auto [&>*]:shrink-0">
         {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-teal-200/75 px-3 pb-2">MAIN</p>}
 
         {/* Dashboard */}
@@ -143,6 +143,18 @@ export default function AdminSidebar({
           </button>
         ))}
 
+        <div className="mt-3 border-y border-cyan-300/10 py-4">
+          {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-teal-200/75 px-3 pb-2">CASH MANAGEMENT</p>}
+          <button onClick={() => { setActive("cash-deductions"); setMobileOpen(false); }}
+            title="Deduct Amount" aria-label="Deduct Amount"
+            aria-current={active === "cash-deductions" ? "page" : undefined}
+            className={`flex items-center gap-3 px-3 py-3 rounded-xl text-[13px] font-medium w-full text-left
+              ${active === "cash-deductions" ? "bg-teal-400/15 text-teal-200 ring-1 ring-inset ring-teal-300/20" : "text-slate-400 hover:bg-teal-300/[0.08] hover:text-white"}`}>
+            <BanknoteArrowDown size={18} className="shrink-0" />
+            {!collapsed && <span>Deduct Amount</span>}
+          </button>
+        </div>
+
         {/* ── CONSUMER MANAGEMENT ── */}
         {!collapsed && <p className="text-[9px] font-extrabold tracking-[1.8px] text-teal-200/75 px-3 pb-2 mt-4">CONSUMER MANAGEMENT</p>}
 
@@ -158,7 +170,7 @@ export default function AdminSidebar({
         </button>
 
         {!collapsed && consumerOpen && (
-          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-cyan-300/10">
+          <div className="flex flex-col gap-1.5 ml-3 pl-3 border-l border-cyan-300/10">
             {consumerChildren.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
@@ -185,7 +197,7 @@ export default function AdminSidebar({
         </button>
 
         {!collapsed && accountOpen && (
-          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-cyan-300/10">
+          <div className="flex flex-col gap-1.5 ml-3 pl-3 border-l border-cyan-300/10">
             {accountChildren.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
@@ -212,7 +224,7 @@ export default function AdminSidebar({
         </button>
 
         {!collapsed && renewalOpen && (
-          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-cyan-300/10">
+          <div className="flex flex-col gap-1.5 ml-3 pl-3 border-l border-cyan-300/10">
             {renewalChildren.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
@@ -239,7 +251,7 @@ export default function AdminSidebar({
         </button>
 
         {!collapsed && transactionOpen && (
-          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-cyan-300/10">
+          <div className="flex flex-col gap-1.5 ml-3 pl-3 border-l border-cyan-300/10">
             {transactionChildren.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left
@@ -266,7 +278,7 @@ export default function AdminSidebar({
         </button>
 
         {!collapsed && userOpen && (
-          <div className="flex flex-col gap-0.5 ml-3 pl-3 border-l border-cyan-300/10">
+          <div className="flex flex-col gap-1.5 ml-3 pl-3 border-l border-cyan-300/10">
             {userChildren.map(({ id, label, icon: Icon }) => (
               <button key={id} onClick={() => { setActive(id); setMobileOpen(false); }}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all w-full text-left

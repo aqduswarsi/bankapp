@@ -1,6 +1,7 @@
 import { Search, Shield, Bell, ChevronDown, Menu } from "lucide-react";
 
 const titles = {
+  "cash-deductions": { title: "Deduct Amount", sub: "Cash Management" },
   "upi-notifications": { title: "UPI Notifications", sub: "Payment Requests" },
   "bank-notifications": { title: "Bank Transfer Notifications", sub: "Payment Requests" },
   "savings-account": { title: "Open Account", sub: "Account Management" },

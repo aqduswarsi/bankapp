@@ -1,4 +1,5 @@
 import './admin/workspace.css';
+import CashDeductions from "./admin/CashDeductions";
 import PaymentRequests from "../components/admin/PaymentRequests";
 import { useState, useEffect } from "react";
 import AdminSidebar from "../components/admin/AdminSidebar";
@@ -57,6 +58,8 @@ export default function AdminDashboard({ admin, onLogout }) {
 
   const renderPage = () => {
     switch (active) {
+      case "cash-deductions":
+        return <CashDeductions token={admin?.token} />;
       case "dashboard":
         return <DashboardPage />;
       case "add-consumer":
