@@ -21,6 +21,7 @@ function Details({ rows }) {
 
 export default function CashDeductions({ token }) {
   const [number, setNumber] = useState("");
+  const [matches, setMatches] = useState([]);
   const [info, setInfo] = useState(null);
   const [value, setValue] = useState("");
   const [reason, setReason] = useState("");
@@ -32,6 +33,7 @@ export default function CashDeductions({ token }) {
   const amount = /^\d{1,13}(\.\d{1,2})?$/.test(value) ? Math.round(Number(value) * 100) : 0;
 
   function reset() {
+    setMatches([]);
     setInfo(null);
     setValue("");
     setReason("");
@@ -41,7 +43,7 @@ export default function CashDeductions({ token }) {
     setUncertain(false);
   }
 
-  async function submit(event) {
+  async function submit(event, selection) {
     event.preventDefault();
     if (busy) return;
     setError("");
@@ -51,10 +53,12 @@ export default function CashDeductions({ token }) {
       setReview(true);
       return;
     }
-    const account = Number(number);
-    if (!Number.isSafeInteger(account) || account < 1) return setError("Check the account number.");
+    const account = info?.account ?? selection?.account ?? Number(number);
+    if (!info && !/^\d{1,16}$/.test(number)) return setError("Enter the account or mobile number in digits.");
+    if (!Number.isSafeInteger(account) || account < 1) return setError("Check the account or mobile number.");
     const body = info ? { account, amount, reason: reason.trim(), approved: true, source: info.source,
-      reference: info.reference, balance: info.balance, member: info.member, holder: info.holder } : { account };
+      reference: info.reference, balance: info.balance, member: info.member, holder: info.holder }
+      : selection ? { account, source: selection.source } : { query: number };
     setBusy(true);
     try {
       const res = await fetch(endpoint + (info ? "approve" : "lookup"), {
@@ -67,7 +71,11 @@ export default function CashDeductions({ token }) {
       if (res.status === 400) return setError(result.msg);
       if (!res.ok) throw new Error();
       if (info) setReceipt(result);
-      else setInfo(result);
+      else if (result.matches) setMatches(result.matches);
+      else {
+        setInfo(result);
+        setMatches([]);
+      }
     } catch {
       if (info) setUncertain(true);
       setError(info ? "Confirmation unavailable. Retry this reference or check history before making another deduction."
@@ -99,14 +107,33 @@ export default function CashDeductions({ token }) {
           </div>
         </div>
         {!info ? (
-          <label className="block">Savings account number
-            <input required disabled={busy} inputMode="numeric" autoComplete="off" placeholder="Enter account number"
-              className={field} maxLength={16} value={number} onChange={e => setNumber(e.target.value.replace(/\D/g, ""))} />
-          </label>
+          <>
+            <label className="block">Savings account or mobile number
+              <input required disabled={busy} inputMode="numeric" autoComplete="off" placeholder="Enter account or mobile number"
+                className={field} value={number} onChange={e => {
+                  setNumber(e.target.value.replace(/[+\s()-]/g, ""));
+                  setMatches([]);
+                  setError("");
+                }} />
+            </label>
+            {matches.length > 0 && (
+              <fieldset className="space-y-2" disabled={busy}>
+                <legend className="mb-2 text-teal-200">Select a savings account</legend>
+                {matches.map(row => (
+                  <button key={row.source} type="button" onClick={event => submit(event, row)}
+                    className="block w-full text-left border border-teal-200/20 rounded-xl p-4 hover:bg-teal-400/10">
+                    <span className="block font-semibold">{row.holder}</span>
+                    <span className="text-slate-300">{row.account} · {row.branch}</span>
+                  </button>
+                ))}
+              </fieldset>
+            )}
+          </>
         ) : (
           <>
             <div className="bg-cyan-950/30 rounded-xl p-4 border border-cyan-100/10">
-              <Details rows={[["Account holder", info.holder], ["Account", info.account], ["Branch", info.branch]]} />
+              <Details rows={[["Account holder", info.holder], ["Account", info.account],
+                ["Mobile number", info.phone], ["Membership ID", info.member], ["Branch", info.branch]]} />
             </div>
             {review ? (
               <>
@@ -141,11 +168,10 @@ export default function CashDeductions({ token }) {
       </form>
       <aside className={panel}>
         <h3 className="text-lg font-semibold">Available for withdrawal</h3>
-        {!info ? <p className="text-slate-300 leading-relaxed">Find an account to verify the holder, available funds and recent cash withdrawals. Reserved payments and the minimum balance are protected.</p> : (
+        {!info ? <p className="text-slate-300 leading-relaxed">Find an account to verify the holder, available funds and recent cash withdrawals. Reserved payments are excluded from the available amount.</p> : (
           <>
             <p className="text-3xl font-bold text-teal-200 tabular-nums">{money(info.available)}</p>
-            <Details rows={[["Account balance", money(info.balance)], ["Reserved payments", money(info.held)],
-              ["Minimum balance", money(info.minimum)]]} />
+            <Details rows={[["Account balance", money(info.balance)], ["Reserved payments", money(info.held)]]} />
             <h3 className="border-t border-white/10 pt-5 font-semibold">Recent cash withdrawals</h3>
             {!info.recent.length && <p className="text-slate-400">No cash withdrawals recorded.</p>}
             {info.recent.map(row => (
